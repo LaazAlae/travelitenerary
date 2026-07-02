@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Athens — Europe 2026</title>
+<style>
+  :root { --primary: #1e5f8b; --primary-dark: #164059; --accent: #d97706; --bg: #fef9f2; --card: #ffffff; --text: #1c1917; --muted: #78716c; --border: #e7e5e4; --edge: #cbd5e1; --morning: #fbbf24; --afternoon: #f97316; --evening: #7c3aed; --night: #1e3a8a; --sleep: #64748b; --hero: #dc2626; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; font-size: 15px; }
+  .container { max-width: 640px; margin: 0 auto; padding: 20px 24px 80px; }
+  .back { display: inline-flex; align-items: center; gap: 6px; color: var(--primary); text-decoration: none; font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 6px; margin-bottom: 20px; }
+  .back:hover { background: rgba(30,95,139,0.08); }
+  header.city-header { text-align: center; padding: 20px 0 32px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+  .country-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); font-weight: 700; }
+  header.city-header h1 { font-size: 40px; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; margin-top: 4px; }
+  header.city-header .dates { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); font-weight: 700; margin: 40px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
+  .hotels { display: flex; flex-direction: column; gap: 8px; }
+  .hotel { background: var(--card); border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid var(--border); gap: 12px; }
+  .hotel .left { flex: 1; min-width: 0; }
+  .hotel .name { font-weight: 700; font-size: 15px; }
+  .hotel .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .hotel .price { font-weight: 700; color: var(--accent); font-size: 14px; white-space: nowrap; }
+  .hotel.recommended { border-color: #fbbf24; background: #fef9e7; }
+  .hotel.recommended .name:after { content: " ★"; color: #b45309; }
+  .day-header { background: var(--primary); color: white; padding: 14px 20px; border-radius: 12px; margin: 32px 0 4px; display: flex; justify-content: space-between; align-items: baseline; }
+  .day-header .day { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9; }
+  .day-header .title { font-size: 17px; font-weight: 700; }
+  .spot { background: var(--card); border-radius: 12px; padding: 14px 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border-left: 4px solid var(--primary); position: relative; }
+  .spot.morning { border-left-color: var(--morning); }
+  .spot.afternoon { border-left-color: var(--afternoon); }
+  .spot.evening { border-left-color: var(--evening); }
+  .spot.night { border-left-color: var(--night); background: #1e3a8a; color: white; }
+  .spot.night .type { color: rgba(255,255,255,0.7); }
+  .spot.night .meta { color: rgba(255,255,255,0.85); }
+  .spot.sleep { border-left-color: var(--sleep); background: #f8fafc; }
+  .spot.hero { border-left-color: var(--hero); }
+  .spot.hero .name:after { content: " ★"; color: var(--hero); }
+  .spot .type { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 700; }
+  .spot .name { font-size: 17px; font-weight: 700; margin-top: 2px; }
+  .spot .meta { font-size: 12px; color: var(--muted); margin-top: 4px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .spot .meta .cost { color: var(--accent); font-weight: 700; }
+  .spot .desc { font-size: 13px; color: var(--text); margin-top: 8px; line-height: 1.5; }
+  .spot.night .desc { color: rgba(255,255,255,0.9); }
+  .link { padding: 8px 0; display: flex; justify-content: center; position: relative; }
+  .link:before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--edge); z-index: 0; }
+  .link-pill { background: var(--card); border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px; font-size: 12px; color: var(--muted); z-index: 1; display: inline-flex; align-items: center; gap: 8px; }
+  .link-pill .mode { font-weight: 700; color: var(--text); }
+  .link-pill .cost { color: var(--accent); font-weight: 700; }
+  .info { background: #dbeafe; border-left: 3px solid var(--primary); padding: 10px 14px; border-radius: 8px; font-size: 13px; color: #1e3a8a; margin: 12px 0; }
+  .warn { background: #fee2e2; border-left: 3px solid #dc2626; padding: 10px 14px; border-radius: 8px; font-size: 13px; color: #7f1d1d; margin: 12px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<a href="index.html" class="back">← Route</a>
+
+<header class="city-header">
+  <div class="country-tag">Greece · Stop 6 · Buffer night</div>
+  <h1>Athens</h1>
+  <div class="dates">1 night · Aug 17 · Airport buffer before JFK</div>
+</header>
+
+<div class="info">This isn't a sightseeing stop. It's insurance against meltemi wind cancelling your ferry the same day as your $500+ flight home. Book Sofitel attached to the terminal.</div>
+
+<div class="section-label">Where you sleep</div>
+<div class="hotels">
+  <div class="hotel recommended">
+    <div class="left"><div class="name">Sofitel Athens Airport</div><div class="sub">Attached to terminal via covered walkway · pool · spa</div></div>
+    <div class="price">$200–280/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left"><div class="name">Holiday Inn Athens Airport</div><div class="sub">Nearby · airport shuttle</div></div>
+    <div class="price">$120–160/nt</div>
+  </div>
+</div>
+
+<!-- DAY 1 -->
+<div class="day-header">
+  <div><div class="day">Day 1 · Mon Aug 17</div><div class="title">Ferry arrival, hotel decompress, optional Plaka dinner</div></div>
+</div>
+
+<div class="spot afternoon">
+  <div class="type">Arrival</div>
+  <div class="name">Piraeus Port</div>
+  <div class="meta"><span>From Paros · Blue Star ferry 3h 15m</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Taxi</span> Piraeus → Airport hotel · 45 min · <span class="cost">€50 flat</span></span></div>
+<div class="link"><span class="link-pill">or <span class="mode">Metro Line 3</span> · 55 min · <span class="cost">€9 each</span></span></div>
+
+<div class="spot sleep">
+  <div class="type">Check in</div>
+  <div class="name">Sofitel Athens Airport</div>
+  <div class="meta"><span>Pool + spa · rest for long-haul tomorrow</span></div>
+</div>
+
+<div class="link"><span class="link-pill">Optional evening excursion</span></div>
+
+<div class="spot evening">
+  <div class="type">Optional</div>
+  <div class="name">Uber to Plaka</div>
+  <div class="meta"><span>Acropolis views from Plaka rooftops</span><span class="cost">Uber €30 each way</span></div>
+  <div class="desc">Only if energy permits. Skip if you're wiped.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span></span></div>
+
+<div class="spot evening">
+  <div class="type">Dinner (Plaka)</div>
+  <div class="name">Kuzina</div>
+  <div class="meta"><span>Rooftop Acropolis view · modern Greek</span><span class="cost">€55/pp</span></div>
+</div>
+
+<div class="link"><span class="link-pill">Or if staying at hotel</span></div>
+
+<div class="spot evening">
+  <div class="type">Hotel dinner</div>
+  <div class="name">Sofitel restaurant or Karamanlidika (Plaka)</div>
+  <div class="meta"><span>Zero-stress dinner</span><span class="cost">€40–60/pp</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Uber back to hotel</span> · 40 min · <span class="cost">€30</span></span></div>
+
+<div class="spot sleep">
+  <div class="type">Sleep</div>
+  <div class="name">Sofitel · pack ready for morning</div>
+</div>
+
+<!-- DAY 2 -->
+<div class="day-header">
+  <div><div class="day">Day 2 · Tue Aug 18</div><div class="title">Home to NYC</div></div>
+</div>
+
+<div class="spot morning">
+  <div class="type">Check out</div>
+  <div class="name">Walk to terminal (covered walkway)</div>
+  <div class="meta"><span>2 min from Sofitel</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Delta/American/Emirates</span> ATH → JFK nonstop · 11h · <span class="cost">$400–600</span></span></div>
+
+<div class="spot afternoon" style="border-left-color: var(--accent);">
+  <div class="type">Home</div>
+  <div class="name">→ New York (JFK)</div>
+  <div class="meta"><span>Day flight lands NYC evening · sleep own bed</span></div>
+</div>
+
+<div class="info">Athens budget for 3 people (1 night): Hotel ~$220 · Transfers ~$100 · Food ~$150 · <strong>Total ~$470</strong></div>
+
+</div>
+</body>
+</html>

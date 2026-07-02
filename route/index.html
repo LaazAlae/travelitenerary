@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Europe 2026 — Route</title>
+<style>
+  :root {
+    --primary: #1e5f8b;
+    --primary-dark: #164059;
+    --accent: #d97706;
+    --bg: #fef9f2;
+    --card: #ffffff;
+    --text: #1c1917;
+    --muted: #78716c;
+    --border: #e7e5e4;
+    --edge: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    font-size: 15px;
+  }
+  .container { max-width: 640px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  header {
+    text-align: center;
+    padding: 40px 0 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+  header h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+  }
+  header p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 6px;
+  }
+
+  /* Timeline spine */
+  .route { position: relative; padding-left: 0; }
+
+  /* City node */
+  .city {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px 28px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    border-left: 6px solid var(--accent);
+    margin: 0 0 4px 0;
+    transition: all 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+  .city:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    border-left-color: var(--primary);
+  }
+  .city.endpoint { border-left-color: var(--primary-dark); background: var(--primary-dark); color: white; }
+  .city.endpoint .country { color: rgba(255,255,255,0.7); }
+  .city.endpoint .meta { color: rgba(255,255,255,0.85); }
+  .city .country {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .city .name {
+    font-size: 26px;
+    font-weight: 800;
+    margin-top: 2px;
+    letter-spacing: -0.3px;
+  }
+  .city .meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .city .arrow {
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: var(--accent);
+    opacity: 0.5;
+  }
+  .city.endpoint .arrow { display: none; }
+
+  /* Transport edge */
+  .transport {
+    padding: 16px 28px 16px 28px;
+    margin: 0;
+    position: relative;
+  }
+  .transport:before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--edge);
+    z-index: 0;
+  }
+  .transport .mode-label {
+    display: inline-block;
+    background: var(--bg);
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 10px;
+  }
+  .transport .options {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .transport .opt {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card);
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .transport .opt .left { display: flex; flex-direction: column; }
+  .transport .opt .carrier { font-weight: 700; color: var(--text); }
+  .transport .opt .detail { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .transport .opt .price {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 14px;
+    white-space: nowrap;
+    margin-left: 12px;
+  }
+  .transport .opt.recommended {
+    background: #fef3c7;
+    border-color: #fbbf24;
+  }
+  .transport .opt.recommended .carrier:after {
+    content: " ★";
+    color: #b45309;
+  }
+
+  .note {
+    background: #fee2e2;
+    border-left: 3px solid #dc2626;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #7f1d1d;
+    margin-top: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px 20px 0;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+<header>
+  <h1>Europe Summer 2026</h1>
+  <p>21 days · Jul 29 – Aug 18 · Tap any city for details</p>
+</header>
+
+<div class="route">
+
+  <!-- START -->
+  <div class="city endpoint">
+    <div class="country">Start</div>
+    <div class="name">New York (JFK)</div>
+    <div class="meta"><span>Wed Jul 29 · evening departure</span></div>
+  </div>
+
+  <!-- NYC → BCN -->
+  <div class="transport">
+    <div class="mode-label">Flight · Nonstop · ~7h 34m</div>
+    <div class="options">
+      <div class="opt recommended">
+        <div class="left"><div class="carrier">Delta</div><div class="detail">Full-service, safest bag policy</div></div>
+        <div class="price">$500–700</div>
+      </div>
+      <div class="opt">
+        <div class="left"><div class="carrier">American</div><div class="detail">Nonstop, similar service</div></div>
+        <div class="price">$500–700</div>
+      </div>
+      <div class="opt">
+        <div class="left"><div class="carrier">LEVEL</div><div class="detail">Low-cost, bag fees extra</div></div>
+        <div class="price">$350–500</div>
+      </div>
+      <div class="opt">
+        <div class="left"><div class="carrier">Norse Atlantic</div><div class="detail">Ultra-low-cost, bag fees extra</div></div>
+        <div class="price">$200–450</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARCELONA -->
+  <a href="barcelona.html" class="city">
+    <div class="country">Spain</div>
+    <div class="name">Barcelona</div>
+    <div class="meta"><span>3 nights</span><span>Jul 30 – Aug 1</span></div>
+    <div class="arrow">→</div>
+  </a>
+
+  <!-- BCN → PMI -->
+  <div class="transport">
+    <div class="mode-label">Flight · Nonstop · ~1h 10m</div>
+    <div class="options">
+      <div class="opt recommended">
+        <div class="left"><div class="carrier">Vueling</div><div class="detail">Most frequent, morning slots</div></div>
+        <div class="price">$50–90</div>
+      </div>
+      <div class="opt">
+        <div class="left"><div class="carrier">Iberia</div><div class="detail">Full-service, includes bag</div></div>
+        <div class="price">$80–120</div>
+      </div>
+      <div class="opt">
+        <div class="left"><div class="carrier">Ryanair</div><div class="detail">Cheapest base, strict sizer</div></div>
+        <div class="price">$30–70</div>
+      </div>
+      <div class="opt">
+        <div class="left"><div class="carrier">Ferry (Trasmediterranea)</div><div class="detail">Overnight, 8h · not recommended</div></div>
+        <div class="price">$60–150</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MALLORCA -->
+  <a href="mallorca.html" class="city">
+    <div class="country">Spain · Balearics</div>
+    <div class="name">Mallorca</div>
+    <div class="meta"><span>5 nights</span><span>Aug 1 – Aug 6</span></div>
+    <div class="arrow">→</div>
+  </a>
+
+  <!-- PMI → NCE -->
+  <div class="transport">
+    <div class="mode-label">Flight · Nonstop · ~1h 30m</div>
+    <div class="options">
+      <div class="opt recommended">
+        <div class="left"><div class="carrier">easyJet</div><div class="detail">2–3x per week, direct</div></div>
+        <div class="price">$80–140</div>
+      </div>
+      <div class="opt">
+        <div class="left"><div class="carrier">Iberia (via MAD)</div><div class="detail">Connecting, ~4h total</div></div>
+        <div class="price">$150–220</div>
+      </div>
+      <div class="opt">
+        <div class="left"><div class="carrier">Volotea</div><div class="detail">Seasonal direct on some days</div></div>
+        <div class="price">$70–130</div>
+      </div>
+    </div>
+    <div class="note">Direct flights limited to a few per week — verify your date exists.</div>
+  </div>
+
+  <!-- NICE -->
+  <a href="nice.html" class="city">
+    <div class="country">France · Riviera</div>
+    <div class="name">Nice</div>
+    <div class="meta"><span>5 nights</span><span>Aug 6 – Aug 11</span></div>
+    <div class="arrow">→</div>
+  </a>
+
+  <!-- NCE → JTR -->
+  <div class="transport">
+    <div class="mode-label">Flight · ~2h 40m direct / 5–6h connecting</div>
+    <div class="options">
+      <div class="opt recommended">
+        <div class="left"><div class="carrier">easyJet direct</div><div class="detail">2x/week seasonal — verify date</div></div>
+        <div class="price">$150–220</div>
+      </div>
+      <div class="opt">
+        <div class="left"><div class="carrier">Aegean via ATH</div><div class="detail">Reliable connecting, 5–6h total</div></div>
+        <div class="price">$180–280</div>
+      </div>
+      <div class="opt">
+        <div class="left"><div class="carrier">Air France via CDG</div><div class="detail">Long connection via Paris</div></div>
+        <div class="price">$300–450</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SANTORINI -->
+  <a href="santorini.html" class="city">
+    <div class="country">Greece · Cyclades</div>
+    <div class="name">Santorini</div>
+    <div class="meta"><span>2 nights</span><span>Aug 11 – Aug 13</span></div>
+    <div class="arrow">→</div>
+  </a>
+
+  <!-- JTR → PAS -->
+  <div class="transport">
+    <div class="mode-label">Ferry · ~2–3h</div>
+    <div class="options">
+      <div class="opt recommended">
+        <div class="left"><div class="carrier">SeaJets SuperJet</div><div class="detail">Fast catamaran, 2h, bouncy in wind</div></div>
+        <div class="price">€60 ($65)</div>
+      </div>
+      <div class="opt">
+        <div class="left"><div class="carrier">Blue Star Ferries</div><div class="detail">Conventional ship, 3h, wind-stable</div></div>
+        <div class="price">€35 ($40)</div>
+      </div>
+      <div class="opt">
+        <div class="left"><div class="carrier">Golden Star Ferries</div><div class="detail">Alternative fast ferry, 2h 15m</div></div>
+        <div class="price">€55 ($60)</div>
+      </div>
+      <div class="opt">
+        <div class="left"><div class="carrier">Flight (Sky Express)</div><div class="detail">Via ATH, whole-day trip · not worth it</div></div>
+        <div class="price">$180+</div>
+      </div>
+    </div>
+    <div class="note">Meltemi wind (peaks Aug) can cancel high-speed ferries. Book via ferryhopper.com.</div>
+  </div>
+
+  <!-- PAROS -->
+  <a href="paros.html" class="city">
+    <div class="country">Greece · Cyclades</div>
+    <div class="name">Paros</div>
+    <div class="meta"><span>4 nights</span><span>Aug 13 – Aug 17</span></div>
+    <div class="arrow">→</div>
+  </a>
+
+  <!-- PAS → ATH -->
+  <div class="transport">
+    <div class="mode-label">Ferry · ~3h 15m</div>
+    <div class="options">
+      <div class="opt recommended">
+        <div class="left"><div class="carrier">Blue Star Ferries</div><div class="detail">Meltemi-stable · MANDATORY for this leg</div></div>
+        <div class="price">€35 ($40)</div>
+      </div>
+      <div class="opt">
+        <div class="left"><div class="carrier">SeaJets SuperJet</div><div class="detail">2h 30m but cancels in high wind</div></div>
+        <div class="price">€65 ($70)</div>
+      </div>
+      <div class="opt">
+        <div class="left"><div class="carrier">Flight (Aegean/Sky Express)</div><div class="detail">40 min · backup only</div></div>
+        <div class="price">$120–180</div>
+      </div>
+    </div>
+    <div class="note">Take Blue Star, not SeaJets — protects your flight home the next day.</div>
+  </div>
+
+  <!-- ATHENS -->
+  <a href="athens.html" class="city">
+    <div class="country">Greece · Mainland</div>
+    <div class="name">Athens</div>
+    <div class="meta"><span>1 buffer night</span><span>Aug 17</span></div>
+    <div class="arrow">→</div>
+  </a>
+
+  <!-- ATH → JFK -->
+  <div class="transport">
+    <div class="mode-label">Flight · Nonstop · ~11h</div>
+    <div class="options">
+      <div class="opt recommended">
+        <div class="left"><div class="carrier">Delta</div><div class="detail">Day flight, land NYC evening</div></div>
+        <div class="price">$400–600</div>
+      </div>
+      <div class="opt">
+        <div class="left"><div class="carrier">American</div><div class="detail">Nonstop, similar timing</div></div>
+        <div class="price">$400–600</div>
+      </div>
+      <div class="opt">
+        <div class="left"><div class="carrier">Emirates</div><div class="detail">5th freedom, best cabin</div></div>
+        <div class="price">$500–700</div>
+      </div>
+      <div class="opt">
+        <div class="left"><div class="carrier">United (via EWR)</div><div class="detail">Alternative NYC airport</div></div>
+        <div class="price">$400–650</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- END -->
+  <div class="city endpoint">
+    <div class="country">Home</div>
+    <div class="name">New York (JFK)</div>
+    <div class="meta"><span>Tue Aug 18 · afternoon arrival</span></div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Tap any city for hotels, in-city itinerary, and everything worth seeing.</p>
+  <p style="margin-top:8px">★ = recommended pick</p>
+</footer>
+
+</div>
+</body>
+</html>

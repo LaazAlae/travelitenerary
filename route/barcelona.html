@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barcelona — Europe 2026</title>
+<style>
+  :root {
+    --primary: #1e5f8b;
+    --primary-dark: #164059;
+    --accent: #d97706;
+    --bg: #fef9f2;
+    --card: #ffffff;
+    --text: #1c1917;
+    --muted: #78716c;
+    --border: #e7e5e4;
+    --edge: #cbd5e1;
+    --morning: #fbbf24;
+    --afternoon: #f97316;
+    --evening: #7c3aed;
+    --night: #1e3a8a;
+    --sleep: #64748b;
+    --hero: #dc2626;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    font-size: 15px;
+  }
+  .container { max-width: 640px; margin: 0 auto; padding: 20px 24px 80px; }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+  }
+  .back:hover { background: rgba(30,95,139,0.08); }
+
+  header.city-header {
+    text-align: center;
+    padding: 20px 0 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+  .country-tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  header.city-header h1 {
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+    margin-top: 4px;
+  }
+  header.city-header .dates {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    font-weight: 700;
+    margin: 40px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  /* Hotels */
+  .hotels { display: flex; flex-direction: column; gap: 8px; }
+  .hotel {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    border: 1px solid var(--border);
+    gap: 12px;
+  }
+  .hotel .left { flex: 1; min-width: 0; }
+  .hotel .name { font-weight: 700; font-size: 15px; }
+  .hotel .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .hotel .price { font-weight: 700; color: var(--accent); font-size: 14px; white-space: nowrap; }
+  .hotel.recommended { border-color: #fbbf24; background: #fef9e7; }
+  .hotel.recommended .name:after { content: " ★"; color: #b45309; }
+  .hotel.splurge { border-color: #a78bfa; background: #f5f3ff; }
+  .hotel.splurge .price { color: #7c3aed; }
+
+  /* Day header */
+  .day-header {
+    background: var(--primary);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 12px;
+    margin: 32px 0 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .day-header .day { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9; }
+  .day-header .title { font-size: 17px; font-weight: 700; }
+
+  /* Spot (attraction/restaurant/nightlife/hotel) */
+  .spot {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 14px 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    border-left: 4px solid var(--primary);
+    position: relative;
+  }
+  .spot.morning { border-left-color: var(--morning); }
+  .spot.afternoon { border-left-color: var(--afternoon); }
+  .spot.evening { border-left-color: var(--evening); }
+  .spot.night { border-left-color: var(--night); background: #1e3a8a; color: white; }
+  .spot.night .type { color: rgba(255,255,255,0.7); }
+  .spot.night .meta { color: rgba(255,255,255,0.85); }
+  .spot.sleep { border-left-color: var(--sleep); background: #f8fafc; }
+  .spot.hero { border-left-color: var(--hero); }
+  .spot.hero .name:after { content: " ★"; color: var(--hero); }
+
+  .spot .type {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .spot .name { font-size: 17px; font-weight: 700; margin-top: 2px; }
+  .spot .meta {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .spot .meta .cost { color: var(--accent); font-weight: 700; }
+  .spot .desc { font-size: 13px; color: var(--text); margin-top: 8px; line-height: 1.5; }
+  .spot.night .desc { color: rgba(255,255,255,0.9); }
+
+  /* Transport edge */
+  .link {
+    padding: 8px 0;
+    display: flex;
+    justify-content: center;
+    position: relative;
+  }
+  .link:before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--edge);
+    z-index: 0;
+  }
+  .link-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--muted);
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .link-pill .mode { font-weight: 700; color: var(--text); }
+  .link-pill .cost { color: var(--accent); font-weight: 700; }
+
+  /* Info banner */
+  .info {
+    background: #dbeafe;
+    border-left: 3px solid var(--primary);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #1e3a8a;
+    margin: 12px 0;
+  }
+  .warn {
+    background: #fee2e2;
+    border-left: 3px solid #dc2626;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #7f1d1d;
+    margin: 12px 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<a href="index.html" class="back">← Route</a>
+
+<header class="city-header">
+  <div class="country-tag">Spain · Stop 1</div>
+  <h1>Barcelona</h1>
+  <div class="dates">3 nights · Jul 30 – Aug 1</div>
+</header>
+
+<!-- HOTELS -->
+<div class="section-label">Where you sleep</div>
+<div class="hotels">
+  <div class="hotel recommended">
+    <div class="left">
+      <div class="name">Praktik Èssens</div>
+      <div class="sub">Eixample · 9.0 rating</div>
+    </div>
+    <div class="price">$216/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left">
+      <div class="name">H10 Casa Mimosa</div>
+      <div class="sub">Eixample · rooftop pool w/ Casa Milà view</div>
+    </div>
+    <div class="price">$280–320/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left">
+      <div class="name">Seventy Barcelona</div>
+      <div class="sub">Eixample · indoor/outdoor pools</div>
+    </div>
+    <div class="price">$250–300/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left">
+      <div class="name">Yurbban Ramblas Boutique</div>
+      <div class="sub">El Born · charm base</div>
+    </div>
+    <div class="price">$260–300/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left">
+      <div class="name">Airbnb: Eixample Flat (2BR)</div>
+      <div class="sub">Passeig de Gràcia area · kitchen</div>
+    </div>
+    <div class="price">$200–250/nt</div>
+  </div>
+  <div class="hotel splurge">
+    <div class="left">
+      <div class="name">Cotton House Hotel</div>
+      <div class="sub">Autograph Collection · design luxury</div>
+    </div>
+    <div class="price">$450–550/nt</div>
+  </div>
+</div>
+
+<div class="warn">Avoid: La Rambla / Raval hotels — pickpocket-heavy, noisy, sketchy at night.</div>
+
+<!-- DAY 1 -->
+<div class="day-header">
+  <div>
+    <div class="day">Day 1 · Thu Jul 30</div>
+    <div class="title">Arrival & slow reset</div>
+  </div>
+</div>
+
+<div class="spot morning">
+  <div class="type">Airport arrival</div>
+  <div class="name">Barcelona-El Prat (BCN)</div>
+  <div class="meta"><span>Morning arrival from JFK</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Aerobús</span> · 30 min · <span class="cost">€6</span></span></div>
+<div class="link"><span class="link-pill">or <span class="mode">Taxi (fixed rate)</span> · 25 min · <span class="cost">€39</span></span></div>
+
+<div class="spot sleep">
+  <div class="type">Check in</div>
+  <div class="name">Your Eixample hotel</div>
+  <div class="meta"><span>Drop bags · nap 1–2h</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · 8 min · <span class="cost">free</span></span></div>
+
+<div class="spot afternoon">
+  <div class="type">Café</div>
+  <div class="name">Nomad Coffee</div>
+  <div class="meta"><span>Passeig de Sant Joan · industrial chic</span><span class="cost">€5</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · 15 min · <span class="cost">free</span></span></div>
+
+<div class="spot afternoon">
+  <div class="type">Wander</div>
+  <div class="name">Gothic Quarter</div>
+  <div class="meta"><span>Barri Gòtic labyrinth · Plaça Reial · Cathedral</span></div>
+  <div class="desc">Get lost. Cava at Sensi Tapas or a plaza café. Watch for pickpockets.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · 10 min · <span class="cost">free</span></span></div>
+
+<div class="spot evening">
+  <div class="type">Sunset</div>
+  <div class="name">Port Vell + Barceloneta boardwalk</div>
+  <div class="meta"><span>Waterfront stroll · Rambla del Mar</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · 20 min <span class="cost">or</span> <span class="mode">Metro L4</span> · <span class="cost">€2.65</span></span></div>
+
+<div class="spot evening hero">
+  <div class="type">Dinner · Book ahead</div>
+  <div class="name">Bar Cañete</div>
+  <div class="meta"><span>El Raval edge · high-end tapas</span><span class="cost">€60–80/pp</span></div>
+  <div class="desc">Order: pan con tomate, lobster croquettes. Counter seating. Reservations essential.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · 15 min <span class="cost">or</span> <span class="mode">Taxi</span> · <span class="cost">€8</span></span></div>
+
+<div class="spot sleep">
+  <div class="type">Sleep</div>
+  <div class="name">Back to hotel</div>
+</div>
+
+<!-- DAY 2 -->
+<div class="day-header">
+  <div>
+    <div class="day">Day 2 · Fri Jul 31</div>
+    <div class="title">Architecture, city beach, sunset views, night out</div>
+  </div>
+</div>
+
+<div class="info">Buy a <strong>T-Casual (10 rides · €12.55)</strong> at any metro station this morning — covers you for 3 days.</div>
+
+<div class="spot morning">
+  <div class="type">Breakfast</div>
+  <div class="name">Ugot or Casa Luz brunch</div>
+  <div class="meta"><span>Eixample cafés</span><span class="cost">€15</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Metro L2/L5</span> to Sagrada Familia · 10 min · <span class="cost">€2.50</span></span></div>
+
+<div class="spot morning hero">
+  <div class="type">Landmark</div>
+  <div class="name">Sagrada Família (exterior)</div>
+  <div class="meta"><span>Skip interior — not this trip's vibe</span><span class="cost">free (exterior)</span></div>
+  <div class="desc">If mom wants inside: pre-book online 2+ weeks ahead, €26/pp.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · 25 min <span class="cost">or</span> <span class="mode">Metro L5→L3</span> · <span class="cost">€2.50</span></span></div>
+
+<div class="spot morning">
+  <div class="type">Architecture walk</div>
+  <div class="name">Passeig de Gràcia</div>
+  <div class="meta"><span>Casa Batlló + Casa Milà exteriors · boutiques</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Metro L4 to Ciutadella</span> · 15 min · <span class="cost">€2.50</span></span></div>
+
+<div class="spot afternoon">
+  <div class="type">Beach</div>
+  <div class="name">Bogatell or Nova Icària</div>
+  <div class="meta"><span>Cleaner + less chaotic than Barceloneta</span><span class="cost">Lounger €18</span></div>
+  <div class="desc">Chiringuito lunch: paella + sangria. Cross-body bag. Never leave stuff.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Taxi/Uber</span> to Bunkers · 20 min · <span class="cost">€14</span></span></div>
+
+<div class="spot evening hero">
+  <div class="type">Viewpoint</div>
+  <div class="name">Bunkers del Carmel</div>
+  <div class="meta"><span>Arrive 1h before sunset · bring wine</span><span class="cost">free</span></div>
+  <div class="desc">360° panoramic view of the entire city + Mediterranean. Signature Barcelona sunset.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Taxi</span> back to Eixample · 20 min · <span class="cost">€15</span></span></div>
+
+<div class="spot evening hero">
+  <div class="type">Dinner</div>
+  <div class="name">Casa Luz</div>
+  <div class="meta"><span>Eixample · terrace, modern Catalan</span><span class="cost">€50/pp</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk / Taxi</span> to beachfront · <span class="cost">€12</span></span></div>
+
+<div class="spot night">
+  <div class="type">Nightlife · solo</div>
+  <div class="name">Opium Beachfront</div>
+  <div class="meta"><span>Reggaeton / hip-hop / house · guest list online</span><span class="cost">€20–30 cover</span></div>
+  <div class="desc">Doesn't fill until 2 AM. Metro closes ~midnight — taxi back (€10 to Eixample).</div>
+</div>
+
+<div class="spot sleep">
+  <div class="type">Sleep</div>
+  <div class="name">Back to hotel · late</div>
+</div>
+
+<!-- DAY 3 -->
+<div class="day-header">
+  <div>
+    <div class="day">Day 3 · Sat Aug 1</div>
+    <div class="title">Market + last tapas + fly to Mallorca</div>
+  </div>
+</div>
+
+<div class="spot morning">
+  <div class="type">Breakfast</div>
+  <div class="name">Hotel breakfast or Ugot</div>
+  <div class="meta"><span>Slow morning · pack up</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Metro L3 to Liceu</span> · 8 min · <span class="cost">€2.50</span></span></div>
+
+<div class="spot morning">
+  <div class="type">Market</div>
+  <div class="name">La Boqueria Market</div>
+  <div class="meta"><span>Rambla · jamón, jugos, chocolates</span><span class="cost">free entry</span></div>
+  <div class="desc">Bar Pinotxo inside for classic Boqueria bite. Watch bags — heavy pickpocket zone.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> to Born · 15 min · <span class="cost">free</span></span></div>
+
+<div class="spot morning">
+  <div class="type">Tapas lunch</div>
+  <div class="name">El Xampanyet</div>
+  <div class="meta"><span>El Born · standing-room institution</span><span class="cost">€25/pp</span></div>
+  <div class="desc">House cava + anchovies. Closed Sundays, open lunch Saturday.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> to hotel · 20 min · <span class="cost">free</span></span></div>
+
+<div class="spot afternoon">
+  <div class="type">Check out + transfer</div>
+  <div class="name">Hotel → BCN airport</div>
+  <div class="meta"><span>Aerobús <span class="cost">€6</span> or Taxi <span class="cost">€39</span></span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Vueling</span> to Palma · 1h 10m · <span class="cost">$50–90</span></span></div>
+
+<div class="spot afternoon" style="border-left-color: var(--accent);">
+  <div class="type">Next stop</div>
+  <div class="name">→ Mallorca</div>
+</div>
+
+<div class="info">Total transport spend in Barcelona for 3 people: ~€120 (metro cards + taxis + Aerobús round-trip).</div>
+
+</div>
+</body>
+</html>

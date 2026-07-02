@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santorini — Europe 2026</title>
+<style>
+  :root { --primary: #1e5f8b; --primary-dark: #164059; --accent: #d97706; --bg: #fef9f2; --card: #ffffff; --text: #1c1917; --muted: #78716c; --border: #e7e5e4; --edge: #cbd5e1; --morning: #fbbf24; --afternoon: #f97316; --evening: #7c3aed; --night: #1e3a8a; --sleep: #64748b; --hero: #dc2626; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; font-size: 15px; }
+  .container { max-width: 640px; margin: 0 auto; padding: 20px 24px 80px; }
+  .back { display: inline-flex; align-items: center; gap: 6px; color: var(--primary); text-decoration: none; font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 6px; margin-bottom: 20px; }
+  .back:hover { background: rgba(30,95,139,0.08); }
+  header.city-header { text-align: center; padding: 20px 0 32px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+  .country-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); font-weight: 700; }
+  header.city-header h1 { font-size: 40px; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; margin-top: 4px; }
+  header.city-header .dates { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); font-weight: 700; margin: 40px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
+  .hotels { display: flex; flex-direction: column; gap: 8px; }
+  .hotel { background: var(--card); border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid var(--border); gap: 12px; }
+  .hotel .left { flex: 1; min-width: 0; }
+  .hotel .name { font-weight: 700; font-size: 15px; }
+  .hotel .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .hotel .price { font-weight: 700; color: var(--accent); font-size: 14px; white-space: nowrap; }
+  .hotel.recommended { border-color: #fbbf24; background: #fef9e7; }
+  .hotel.recommended .name:after { content: " ★"; color: #b45309; }
+  .hotel.splurge { border-color: #a78bfa; background: #f5f3ff; }
+  .hotel.splurge .price { color: #7c3aed; }
+  .day-header { background: var(--primary); color: white; padding: 14px 20px; border-radius: 12px; margin: 32px 0 4px; display: flex; justify-content: space-between; align-items: baseline; }
+  .day-header .day { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9; }
+  .day-header .title { font-size: 17px; font-weight: 700; }
+  .spot { background: var(--card); border-radius: 12px; padding: 14px 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border-left: 4px solid var(--primary); position: relative; }
+  .spot.morning { border-left-color: var(--morning); }
+  .spot.afternoon { border-left-color: var(--afternoon); }
+  .spot.evening { border-left-color: var(--evening); }
+  .spot.night { border-left-color: var(--night); background: #1e3a8a; color: white; }
+  .spot.night .type { color: rgba(255,255,255,0.7); }
+  .spot.night .meta { color: rgba(255,255,255,0.85); }
+  .spot.sleep { border-left-color: var(--sleep); background: #f8fafc; }
+  .spot.hero { border-left-color: var(--hero); }
+  .spot.hero .name:after { content: " ★"; color: var(--hero); }
+  .spot .type { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 700; }
+  .spot .name { font-size: 17px; font-weight: 700; margin-top: 2px; }
+  .spot .meta { font-size: 12px; color: var(--muted); margin-top: 4px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .spot .meta .cost { color: var(--accent); font-weight: 700; }
+  .spot .desc { font-size: 13px; color: var(--text); margin-top: 8px; line-height: 1.5; }
+  .spot.night .desc { color: rgba(255,255,255,0.9); }
+  .link { padding: 8px 0; display: flex; justify-content: center; position: relative; }
+  .link:before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--edge); z-index: 0; }
+  .link-pill { background: var(--card); border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px; font-size: 12px; color: var(--muted); z-index: 1; display: inline-flex; align-items: center; gap: 8px; }
+  .link-pill .mode { font-weight: 700; color: var(--text); }
+  .link-pill .cost { color: var(--accent); font-weight: 700; }
+  .info { background: #dbeafe; border-left: 3px solid var(--primary); padding: 10px 14px; border-radius: 8px; font-size: 13px; color: #1e3a8a; margin: 12px 0; }
+  .warn { background: #fee2e2; border-left: 3px solid #dc2626; padding: 10px 14px; border-radius: 8px; font-size: 13px; color: #7f1d1d; margin: 12px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<a href="index.html" class="back">← Route</a>
+
+<header class="city-header">
+  <div class="country-tag">Greece · Cyclades · Stop 4</div>
+  <h1>Santorini</h1>
+  <div class="dates">2 nights · Aug 11 – Aug 13 · Visual splurge</div>
+</header>
+
+<div class="section-label">Where you sleep · Firostefani base</div>
+<div class="hotels">
+  <div class="hotel recommended">
+    <div class="left"><div class="name">Homeric Poems</div><div class="sub">Firostefani · caldera views · quieter than Fira</div></div>
+    <div class="price">$300–400/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left"><div class="name">Belvedere Suites</div><div class="sub">Fira · 9.7 rating · top-tier</div></div>
+    <div class="price">$350–450/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left"><div class="name">Orama Hotel & Spa</div><div class="sub">Fira · 9.4 · reliable</div></div>
+    <div class="price">$280–380/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left"><div class="name">Iconic Santorini</div><div class="sub">Imerovigli · cave hotel · stunning</div></div>
+    <div class="price">$450–550/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left"><div class="name">Andromeda Villas & Spa</div><div class="sub">Imerovigli · classic caldera</div></div>
+    <div class="price">$400–500/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left"><div class="name">Kalisti Hotel & Suites</div><div class="sub">Fira · 8.9 · walkable center</div></div>
+    <div class="price">$250–350/nt</div>
+  </div>
+  <div class="hotel splurge">
+    <div class="left"><div class="name">Grace Hotel Santorini</div><div class="sub">Imerovigli · Auberge · ultimate splurge</div></div>
+    <div class="price">$800+/nt</div>
+  </div>
+  <div class="hotel splurge">
+    <div class="left"><div class="name">Canaves Oia Epitome</div><div class="sub">Oia · if you insist on Oia</div></div>
+    <div class="price">$900+/nt</div>
+  </div>
+</div>
+
+<div class="warn">Avoid Oia as your BASE — thousands of cruise passengers dumped at sunset. Visit Oia mid-morning, sleep elsewhere.</div>
+<div class="info">Pre-book airport + port transfers via your hotel. Under 40 official taxis on the island. Hailing = impossible.</div>
+
+<!-- DAY 1 -->
+<div class="day-header">
+  <div><div class="day">Day 1 · Tue Aug 11</div><div class="title">Fly in, sunset from hotel, hero dinner</div></div>
+</div>
+
+<div class="spot morning">
+  <div class="type">Arrival</div>
+  <div class="name">Santorini Airport (JTR)</div>
+  <div class="meta"><span>From Nice · easyJet 2h 40m OR Aegean via ATH</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Pre-arranged hotel transfer</span> · 15 min · <span class="cost">€25–40</span></span></div>
+
+<div class="spot sleep">
+  <div class="type">Check in</div>
+  <div class="name">Firostefani caldera-view suite</div>
+  <div class="meta"><span>Rest, unpack, take in the view</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · caldera path to Fira · 20 min</span></div>
+
+<div class="spot afternoon">
+  <div class="type">Stroll</div>
+  <div class="name">Fira main plaza + caldera walk</div>
+  <div class="meta"><span>Boutiques · cliff-edge views</span><span class="cost">free</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> back · 20 min</span></div>
+
+<div class="spot evening hero">
+  <div class="type">Sunset</div>
+  <div class="name">Your hotel terrace</div>
+  <div class="meta"><span>Skip Oia crowds tonight — the view from your own suite IS the point</span><span class="cost">free</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Taxi</span> to Exo Gonia · 20 min · <span class="cost">€25</span></span></div>
+
+<div class="spot evening hero">
+  <div class="type">Dinner · BOOK NOW</div>
+  <div class="name">Metaxi Mas</div>
+  <div class="meta"><span>Exo Gonia · best food on the island · no view</span><span class="cost">€60/pp</span></div>
+  <div class="desc">Cretan/Greek. Lamb, fresh fish, house wine. Book weeks ahead.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Taxi</span> back · 20 min · <span class="cost">€25</span></span></div>
+
+<div class="spot sleep"><div class="type">Sleep</div><div class="name">Hotel</div></div>
+
+<!-- DAY 2 -->
+<div class="day-header">
+  <div><div class="day">Day 2 · Wed Aug 12</div><div class="title">Catamaran cruise — the trip's visual splurge day</div></div>
+</div>
+
+<div class="info">Today is the Aug 12 solar eclipse. Santorini is OUTSIDE the path — nothing to arrange. Meanwhile Spain is in gridlock. You dodged it.</div>
+
+<div class="spot morning">
+  <div class="type">Slow breakfast</div>
+  <div class="name">Caldera-view breakfast at hotel</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk / Taxi</span> to bus stop</span></div>
+
+<div class="spot morning">
+  <div class="type">Optional</div>
+  <div class="name">Skaros Rock hike (Imerovigli)</div>
+  <div class="meta"><span>Dramatic photo spot · 30–45 min hike</span><span class="cost">free</span></div>
+  <div class="desc">Early morning before heat. Skip if energy is low — save legs for the cruise.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Hotel transfer to Vlychada marina</span> · 30 min · <span class="cost">€30</span></span></div>
+
+<div class="spot afternoon hero">
+  <div class="type">Cruise · SIGNATURE EXPERIENCE</div>
+  <div class="name">Semi-private catamaran cruise (5–6h)</div>
+  <div class="meta"><span>Red Beach · White Beach · hot springs · caldera sunset</span><span class="cost">€150–200/pp inc lunch + dinner</span></div>
+  <div class="desc">Spiridakos, Sunset Oia, or Blue Star Yachting. Includes BBQ + drinks on board. This is the whole point of Santorini.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Transfer</span> from marina back to Firostefani · 30 min</span></div>
+
+<div class="spot night">
+  <div class="type">Nightlife · solo (optional)</div>
+  <div class="name">KooKoo Bar (Oia) or KOO Club (Fira)</div>
+  <div class="meta"><span>Rooftop house music</span><span class="cost">Drinks €14–18</span></div>
+</div>
+
+<div class="spot sleep"><div class="type">Sleep</div><div class="name">Hotel · late</div></div>
+
+<!-- DAY 3 -->
+<div class="day-header">
+  <div><div class="day">Day 3 · Thu Aug 13</div><div class="title">Slow morning + ferry to Paros</div></div>
+</div>
+
+<div class="spot morning">
+  <div class="type">Breakfast</div>
+  <div class="name">Hotel terrace last time</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Optional walk</span> Firostefani → Fira · 20 min</span></div>
+
+<div class="spot morning">
+  <div class="type">Optional</div>
+  <div class="name">Oia quick visit (mid-morning)</div>
+  <div class="meta"><span>Blue domes photo op · before cruise crowds</span><span class="cost">Bus €2 or taxi €25</span></div>
+  <div class="desc">Only if energy permits. The postcard shots ARE worth 90 minutes.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Hotel transfer to Athinios Port</span> · 25 min · <span class="cost">€35</span></span></div>
+
+<div class="spot afternoon">
+  <div class="type">Ferry</div>
+  <div class="name">JTR → PAS via SeaJets or Blue Star</div>
+  <div class="meta"><span>SeaJets 2h (bouncy) or Blue Star 3h (stable)</span><span class="cost">€35–65</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Ferry</span> · <span class="cost">book on ferryhopper.com</span></span></div>
+
+<div class="spot afternoon" style="border-left-color: var(--accent);">
+  <div class="type">Next stop</div>
+  <div class="name">→ Paros</div>
+</div>
+
+<div class="info">Santorini budget for 3 people (2 nights): Hotel ~$700 · Transfers ~$200 · Cruise ~$500 · Food ~$400 · <strong>Total ~$1,800</strong></div>
+<div class="warn">Greek plumbing: toilet paper goes in the bin, not the bowl.</div>
+
+</div>
+</body>
+</html>

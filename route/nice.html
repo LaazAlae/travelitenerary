@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nice — Europe 2026</title>
+<style>
+  :root {
+    --primary: #1e5f8b;
+    --primary-dark: #164059;
+    --accent: #d97706;
+    --bg: #fef9f2;
+    --card: #ffffff;
+    --text: #1c1917;
+    --muted: #78716c;
+    --border: #e7e5e4;
+    --edge: #cbd5e1;
+    --morning: #fbbf24;
+    --afternoon: #f97316;
+    --evening: #7c3aed;
+    --night: #1e3a8a;
+    --sleep: #64748b;
+    --hero: #dc2626;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; font-size: 15px; }
+  .container { max-width: 640px; margin: 0 auto; padding: 20px 24px 80px; }
+  .back { display: inline-flex; align-items: center; gap: 6px; color: var(--primary); text-decoration: none; font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 6px; margin-bottom: 20px; }
+  .back:hover { background: rgba(30,95,139,0.08); }
+  header.city-header { text-align: center; padding: 20px 0 32px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+  .country-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); font-weight: 700; }
+  header.city-header h1 { font-size: 40px; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; margin-top: 4px; }
+  header.city-header .dates { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); font-weight: 700; margin: 40px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
+  .hotels { display: flex; flex-direction: column; gap: 8px; }
+  .hotel { background: var(--card); border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid var(--border); gap: 12px; }
+  .hotel .left { flex: 1; min-width: 0; }
+  .hotel .name { font-weight: 700; font-size: 15px; }
+  .hotel .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .hotel .price { font-weight: 700; color: var(--accent); font-size: 14px; white-space: nowrap; }
+  .hotel.recommended { border-color: #fbbf24; background: #fef9e7; }
+  .hotel.recommended .name:after { content: " ★"; color: #b45309; }
+  .hotel.splurge { border-color: #a78bfa; background: #f5f3ff; }
+  .hotel.splurge .price { color: #7c3aed; }
+  .day-header { background: var(--primary); color: white; padding: 14px 20px; border-radius: 12px; margin: 32px 0 4px; display: flex; justify-content: space-between; align-items: baseline; }
+  .day-header .day { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9; }
+  .day-header .title { font-size: 17px; font-weight: 700; }
+  .spot { background: var(--card); border-radius: 12px; padding: 14px 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border-left: 4px solid var(--primary); position: relative; }
+  .spot.morning { border-left-color: var(--morning); }
+  .spot.afternoon { border-left-color: var(--afternoon); }
+  .spot.evening { border-left-color: var(--evening); }
+  .spot.night { border-left-color: var(--night); background: #1e3a8a; color: white; }
+  .spot.night .type { color: rgba(255,255,255,0.7); }
+  .spot.night .meta { color: rgba(255,255,255,0.85); }
+  .spot.sleep { border-left-color: var(--sleep); background: #f8fafc; }
+  .spot.hero { border-left-color: var(--hero); }
+  .spot.hero .name:after { content: " ★"; color: var(--hero); }
+  .spot .type { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 700; }
+  .spot .name { font-size: 17px; font-weight: 700; margin-top: 2px; }
+  .spot .meta { font-size: 12px; color: var(--muted); margin-top: 4px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .spot .meta .cost { color: var(--accent); font-weight: 700; }
+  .spot .desc { font-size: 13px; color: var(--text); margin-top: 8px; line-height: 1.5; }
+  .spot.night .desc { color: rgba(255,255,255,0.9); }
+  .link { padding: 8px 0; display: flex; justify-content: center; position: relative; }
+  .link:before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--edge); z-index: 0; }
+  .link-pill { background: var(--card); border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px; font-size: 12px; color: var(--muted); z-index: 1; display: inline-flex; align-items: center; gap: 8px; }
+  .link-pill .mode { font-weight: 700; color: var(--text); }
+  .link-pill .cost { color: var(--accent); font-weight: 700; }
+  .info { background: #dbeafe; border-left: 3px solid var(--primary); padding: 10px 14px; border-radius: 8px; font-size: 13px; color: #1e3a8a; margin: 12px 0; }
+  .warn { background: #fee2e2; border-left: 3px solid #dc2626; padding: 10px 14px; border-radius: 8px; font-size: 13px; color: #7f1d1d; margin: 12px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<a href="index.html" class="back">← Route</a>
+
+<header class="city-header">
+  <div class="country-tag">France · Riviera · Stop 3</div>
+  <h1>Nice</h1>
+  <div class="dates">5 nights · Aug 6 – Aug 11 · Base for Riviera day trips</div>
+</header>
+
+<div class="section-label">Where you sleep</div>
+<div class="hotels">
+  <div class="hotel recommended">
+    <div class="left"><div class="name">Hotel La Pérouse</div><div class="sub">Carré d'Or · Castle Hill · best bay views</div></div>
+    <div class="price">$250–300/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left"><div class="name">Hyatt Regency Palais Méditerranée</div><div class="sub">Promenade · pool · sea views</div></div>
+    <div class="price">$300–350/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left"><div class="name">Best Western Plus Hôtel Massena</div><div class="sub">Central · 8.5 · value pick</div></div>
+    <div class="price">$180–220/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left"><div class="name">Best Western Hotel Lakmi</div><div class="sub">Central · 8.7</div></div>
+    <div class="price">$170–210/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left"><div class="name">Palais Saleya</div><div class="sub">Vieux Nice edge · boutique</div></div>
+    <div class="price">$200–250/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left"><div class="name">Airbnb: Carré d'Or balcony flat</div><div class="sub">AC · 2BR · walkable</div></div>
+    <div class="price">$150–250/nt</div>
+  </div>
+  <div class="hotel splurge">
+    <div class="left"><div class="name">Palais de la Méditerranée</div><div class="sub">Art deco · Promenade splurge</div></div>
+    <div class="price">$362+/nt</div>
+  </div>
+  <div class="hotel splurge">
+    <div class="left"><div class="name">Le Negresco</div><div class="sub">Iconic living museum · full luxury</div></div>
+    <div class="price">$500+/nt</div>
+  </div>
+</div>
+
+<div class="warn">Reef shoes MANDATORY — Nice beaches are large smooth pebbles. Barefoot = painful, water entry impossible.</div>
+<div class="info">No rental car. L2 Tram + SNCF trains cover everything. Buy a 10-ride tram pack (€10) on Day 1.</div>
+
+<!-- DAY 1 -->
+<div class="day-header">
+  <div><div class="day">Day 1 · Thu Aug 6</div><div class="title">Fly in, tram to town, easy Old Nice evening</div></div>
+</div>
+
+<div class="spot morning">
+  <div class="type">Arrival</div>
+  <div class="name">Nice Côte d'Azur Airport (NCE)</div>
+  <div class="meta"><span>From Palma · easyJet 1h 30m</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">L2 Tram</span> to city · 20 min · <span class="cost">€1.50</span></span></div>
+<div class="link"><span class="link-pill">or <span class="mode">Taxi</span> · 15 min · <span class="cost">€30–35</span></span></div>
+
+<div class="spot sleep">
+  <div class="type">Check in</div>
+  <div class="name">Carré d'Or hotel</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · 8 min</span></div>
+
+<div class="spot afternoon">
+  <div class="type">Stroll</div>
+  <div class="name">Promenade des Anglais</div>
+  <div class="meta"><span>Iconic seafront walk · palm trees</span><span class="cost">free</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · 15 min to Vieux Nice</span></div>
+
+<div class="spot afternoon">
+  <div class="type">Wander</div>
+  <div class="name">Vieux Nice (Old Town)</div>
+  <div class="meta"><span>Cours Saleya · narrow lanes · gelato</span></div>
+  <div class="desc">Gelato at Fenocchio — 90+ flavors. Try lavender or violet.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · 5 min</span></div>
+
+<div class="spot evening hero">
+  <div class="type">Dinner · cash only</div>
+  <div class="name">La Merenda</div>
+  <div class="meta"><span>Vieux Nice · handwritten menu · no phones</span><span class="cost">€35/pp</span></div>
+  <div class="desc">Legendary Niçois cooking. Walk-up only in the afternoon to book same-evening.</div>
+</div>
+
+<div class="spot sleep"><div class="type">Sleep</div><div class="name">Hotel</div></div>
+
+<!-- DAY 2 -->
+<div class="day-header">
+  <div><div class="day">Day 2 · Fri Aug 7</div><div class="title">Villefranche + Cap-Ferrat + Le Plongeoir</div></div>
+</div>
+
+<div class="spot morning">
+  <div class="type">Breakfast</div>
+  <div class="name">Carré d'Or café</div>
+  <div class="meta"><span>Buttery croissants + espresso</span><span class="cost">€8</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">SNCF train</span> Nice-Ville → Villefranche · 10 min · <span class="cost">€2.40</span></span></div>
+
+<div class="spot morning hero">
+  <div class="type">Beach + village</div>
+  <div class="name">Villefranche-sur-Mer</div>
+  <div class="meta"><span>Colorful port · sandy Plage des Marinières</span><span class="cost">free beach</span></div>
+  <div class="desc">Best sandy swim beach near Nice. Rent umbrella €15.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Bus 15</span> to Cap-Ferrat · 20 min · <span class="cost">€1.50</span></span></div>
+
+<div class="spot afternoon hero">
+  <div class="type">Beach / lunch</div>
+  <div class="name">Plage de Paloma or Passable (Cap-Ferrat)</div>
+  <div class="meta"><span>Beautiful cove · beach club lunch</span><span class="cost">Lunch €50/pp · loungers €35</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Bus + train</span> back to Nice · 40 min · <span class="cost">€4</span></span></div>
+
+<div class="spot evening">
+  <div class="type">Sunset viewpoint</div>
+  <div class="name">Castle Hill (Colline du Château)</div>
+  <div class="meta"><span>Free elevator up · panoramic bay</span><span class="cost">free</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> down · 10 min</span></div>
+
+<div class="spot evening hero">
+  <div class="type">Dinner · BOOK NOW (60-day window)</div>
+  <div class="name">Le Plongeoir</div>
+  <div class="meta"><span>Port Quarter · restaurant on a rock over the sea</span><span class="cost">€75/pp</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · 15 min</span></div>
+
+<div class="spot night">
+  <div class="type">Nightlife · solo</div>
+  <div class="name">Waka Bar</div>
+  <div class="meta"><span>Sea-view terrace · house/hip-hop · social</span><span class="cost">Drinks €12–15</span></div>
+</div>
+
+<div class="spot sleep"><div class="type">Sleep</div><div class="name">Hotel</div></div>
+
+<!-- DAY 3 -->
+<div class="day-header">
+  <div><div class="day">Day 3 · Sat Aug 8</div><div class="title">Èze + Monaco + Michelin dinner + club night</div></div>
+</div>
+
+<div class="spot morning">
+  <div class="type">Café start</div>
+  <div class="name">Old Nice pastry stop before crowds</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Bus 82</span> to Èze Village · 25 min · <span class="cost">€1.50</span></span></div>
+
+<div class="spot morning hero">
+  <div class="type">Village</div>
+  <div class="name">Èze Village + Jardin Exotique</div>
+  <div class="meta"><span>Medieval hilltop · cliff-edge cactus garden</span><span class="cost">Garden €7/pp</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Bus/Train</span> to Monaco · 20 min · <span class="cost">€4</span></span></div>
+
+<div class="spot afternoon">
+  <div class="type">Country tour</div>
+  <div class="name">Monaco / Monte Carlo</div>
+  <div class="meta"><span>Casino square · Port Hercule · Palace</span><span class="cost">Casino entry €18 (21+)</span></div>
+  <div class="desc">Keep it short — beauty is the coast + views, not "doing" Monaco.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">SNCF train</span> back to Nice · 20 min · <span class="cost">€4.90</span></span></div>
+
+<div class="spot afternoon">
+  <div class="type">Rest</div>
+  <div class="name">Hotel or Ruhl Plage sunbed</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk / Taxi</span></span></div>
+
+<div class="spot evening hero">
+  <div class="type">Dinner · Michelin</div>
+  <div class="name">Flaveur</div>
+  <div class="meta"><span>Central Nice · 2 Michelin stars</span><span class="cost">€180/pp tasting</span></div>
+  <div class="desc">Alternative: JAN (also Michelin) or Le Chantecler at Negresco.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · 10 min to Promenade</span></div>
+
+<div class="spot night">
+  <div class="type">Nightlife · solo</div>
+  <div class="name">High Club</div>
+  <div class="meta"><span>Promenade · Nice's main club · house/techno</span><span class="cost">Cover €10–20</span></div>
+</div>
+
+<div class="spot sleep"><div class="type">Sleep</div><div class="name">Hotel · late</div></div>
+
+<!-- DAY 4 -->
+<div class="day-header">
+  <div><div class="day">Day 4 · Sun Aug 9</div><div class="title">Recovery — beach club day</div></div>
+</div>
+
+<div class="spot morning">
+  <div class="type">Sleep in</div>
+  <div class="name">Late breakfast + slow start</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · 10 min to Promenade</span></div>
+
+<div class="spot afternoon hero">
+  <div class="type">Beach club</div>
+  <div class="name">Ruhl Plage</div>
+  <div class="meta"><span>Promenade des Anglais · padded loungers</span><span class="cost">Lounger €30 · lunch €40/pp</span></div>
+  <div class="desc">Book a sunbed ahead. Beach club is mandatory in Nice (pebble beach).</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> to Vieux Nice · 15 min</span></div>
+
+<div class="spot afternoon">
+  <div class="type">Gelato + wander</div>
+  <div class="name">Fenocchio + Cours Saleya flower market</div>
+  <div class="meta"><span>Market closes ~2 PM</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · 5 min</span></div>
+
+<div class="spot evening">
+  <div class="type">Dinner</div>
+  <div class="name">Chez Acchiardo</div>
+  <div class="meta"><span>Vieux Nice · family-run bistro · order the beef stew ravioli</span><span class="cost">€35/pp</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · 5 min</span></div>
+
+<div class="spot evening">
+  <div class="type">Rooftop drinks</div>
+  <div class="name">Babel Babel</div>
+  <div class="meta"><span>Sunset over Med · small plates</span><span class="cost">€14 cocktail</span></div>
+</div>
+
+<div class="spot sleep"><div class="type">Sleep</div><div class="name">Hotel</div></div>
+
+<!-- DAY 5 -->
+<div class="day-header">
+  <div><div class="day">Day 5 · Mon Aug 10</div><div class="title">Antibes + Cannes day</div></div>
+</div>
+
+<div class="spot morning">
+  <div class="type">Breakfast</div>
+  <div class="name">Café near Nice-Ville station</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">SNCF train</span> to Antibes · 25 min · <span class="cost">€5.20</span></span></div>
+
+<div class="spot morning hero">
+  <div class="type">Old town</div>
+  <div class="name">Antibes</div>
+  <div class="meta"><span>Ramparts walk · Picasso Museum · Provençal market</span><span class="cost">Picasso €8/pp</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">SNCF train</span> to Cannes · 15 min · <span class="cost">€2.40</span></span></div>
+
+<div class="spot afternoon">
+  <div class="type">Croisette + old town</div>
+  <div class="name">Cannes</div>
+  <div class="meta"><span>Palais des Festivals · Le Suquet · Plage de la Croisette</span><span class="cost">free</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">SNCF train</span> back to Nice · 35 min · <span class="cost">€6.60</span></span></div>
+
+<div class="spot evening hero">
+  <div class="type">Dinner</div>
+  <div class="name">La Petite Maison</div>
+  <div class="meta"><span>Central Nice · Niçoise institution · book weeks ahead</span><span class="cost">€90/pp</span></div>
+</div>
+
+<div class="link"><span class="link-pill">Optional</span></div>
+
+<div class="spot night">
+  <div class="type">Nightlife · optional</div>
+  <div class="name">Old Nice bar wander</div>
+  <div class="meta"><span>Wayne's, Ma Nolan's, Cours Saleya bars</span><span class="cost">€8 beer</span></div>
+</div>
+
+<div class="spot sleep"><div class="type">Sleep</div><div class="name">Hotel</div></div>
+
+<!-- DAY 6 -->
+<div class="day-header">
+  <div><div class="day">Day 6 · Tue Aug 11</div><div class="title">Fly to Santorini</div></div>
+</div>
+
+<div class="spot morning">
+  <div class="type">Check out</div>
+  <div class="name">Hotel → NCE</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">L2 Tram</span> to NCE · 20 min · <span class="cost">€1.50</span></span></div>
+
+<div class="link"><span class="link-pill"><span class="mode">easyJet direct or Aegean via ATH</span> · <span class="cost">$150–250</span></span></div>
+
+<div class="spot afternoon" style="border-left-color: var(--accent);">
+  <div class="type">Next stop</div>
+  <div class="name">→ Santorini</div>
+</div>
+
+<div class="info">Nice budget for 3 people (5 nights): Hotel ~$1,300 · Trains/tram ~$120 · Beach clubs ~$500 · Food ~$1,200 · Nightlife ~$200 · <strong>Total ~$3,300</strong></div>
+
+</div>
+</body>
+</html>

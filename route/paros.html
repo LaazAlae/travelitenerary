@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paros — Europe 2026</title>
+<style>
+  :root { --primary: #1e5f8b; --primary-dark: #164059; --accent: #d97706; --bg: #fef9f2; --card: #ffffff; --text: #1c1917; --muted: #78716c; --border: #e7e5e4; --edge: #cbd5e1; --morning: #fbbf24; --afternoon: #f97316; --evening: #7c3aed; --night: #1e3a8a; --sleep: #64748b; --hero: #dc2626; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; font-size: 15px; }
+  .container { max-width: 640px; margin: 0 auto; padding: 20px 24px 80px; }
+  .back { display: inline-flex; align-items: center; gap: 6px; color: var(--primary); text-decoration: none; font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 6px; margin-bottom: 20px; }
+  .back:hover { background: rgba(30,95,139,0.08); }
+  header.city-header { text-align: center; padding: 20px 0 32px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+  .country-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); font-weight: 700; }
+  header.city-header h1 { font-size: 40px; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; margin-top: 4px; }
+  header.city-header .dates { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); font-weight: 700; margin: 40px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
+  .hotels { display: flex; flex-direction: column; gap: 8px; }
+  .hotel { background: var(--card); border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid var(--border); gap: 12px; }
+  .hotel .left { flex: 1; min-width: 0; }
+  .hotel .name { font-weight: 700; font-size: 15px; }
+  .hotel .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .hotel .price { font-weight: 700; color: var(--accent); font-size: 14px; white-space: nowrap; }
+  .hotel.recommended { border-color: #fbbf24; background: #fef9e7; }
+  .hotel.recommended .name:after { content: " ★"; color: #b45309; }
+  .hotel.splurge { border-color: #a78bfa; background: #f5f3ff; }
+  .hotel.splurge .price { color: #7c3aed; }
+  .day-header { background: var(--primary); color: white; padding: 14px 20px; border-radius: 12px; margin: 32px 0 4px; display: flex; justify-content: space-between; align-items: baseline; }
+  .day-header .day { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9; }
+  .day-header .title { font-size: 17px; font-weight: 700; }
+  .spot { background: var(--card); border-radius: 12px; padding: 14px 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border-left: 4px solid var(--primary); position: relative; }
+  .spot.morning { border-left-color: var(--morning); }
+  .spot.afternoon { border-left-color: var(--afternoon); }
+  .spot.evening { border-left-color: var(--evening); }
+  .spot.night { border-left-color: var(--night); background: #1e3a8a; color: white; }
+  .spot.night .type { color: rgba(255,255,255,0.7); }
+  .spot.night .meta { color: rgba(255,255,255,0.85); }
+  .spot.sleep { border-left-color: var(--sleep); background: #f8fafc; }
+  .spot.hero { border-left-color: var(--hero); }
+  .spot.hero .name:after { content: " ★"; color: var(--hero); }
+  .spot .type { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 700; }
+  .spot .name { font-size: 17px; font-weight: 700; margin-top: 2px; }
+  .spot .meta { font-size: 12px; color: var(--muted); margin-top: 4px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .spot .meta .cost { color: var(--accent); font-weight: 700; }
+  .spot .desc { font-size: 13px; color: var(--text); margin-top: 8px; line-height: 1.5; }
+  .spot.night .desc { color: rgba(255,255,255,0.9); }
+  .link { padding: 8px 0; display: flex; justify-content: center; position: relative; }
+  .link:before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--edge); z-index: 0; }
+  .link-pill { background: var(--card); border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px; font-size: 12px; color: var(--muted); z-index: 1; display: inline-flex; align-items: center; gap: 8px; }
+  .link-pill .mode { font-weight: 700; color: var(--text); }
+  .link-pill .cost { color: var(--accent); font-weight: 700; }
+  .info { background: #dbeafe; border-left: 3px solid var(--primary); padding: 10px 14px; border-radius: 8px; font-size: 13px; color: #1e3a8a; margin: 12px 0; }
+  .warn { background: #fee2e2; border-left: 3px solid #dc2626; padding: 10px 14px; border-radius: 8px; font-size: 13px; color: #7f1d1d; margin: 12px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<a href="index.html" class="back">← Route</a>
+
+<header class="city-header">
+  <div class="country-tag">Greece · Cyclades · Stop 5</div>
+  <h1>Paros</h1>
+  <div class="dates">4 nights · Aug 13 – Aug 17 · Naoussa base</div>
+</header>
+
+<div class="section-label">Where you sleep · Naoussa</div>
+<div class="hotels">
+  <div class="hotel recommended">
+    <div class="left"><div class="name">Mr & Mrs White Paros</div><div class="sub">Naoussa · 8.8 · chic boutique</div></div>
+    <div class="price">$198/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left"><div class="name">Bohemian Luxury Boutique</div><div class="sub">Naoussa in-town · 9.1</div></div>
+    <div class="price">$240–320/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left"><div class="name">Saint Andrea Resort</div><div class="sub">Naoussa · sophisticated + quiet</div></div>
+    <div class="price">$250–300/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left"><div class="name">Cove Paros</div><div class="sub">Naoussa · 9.3 · infinity pool</div></div>
+    <div class="price">$300–350/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left"><div class="name">Iresma Suites</div><div class="sub">Naoussa · apartment w/ kitchen · best value</div></div>
+    <div class="price">$150–200/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left"><div class="name">Paros Dream House</div><div class="sub">Naoussa · beachfront apt</div></div>
+    <div class="price">$200–250/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left"><div class="name">PAROCKS</div><div class="sub">Ambelas · beach hotel · 9.3</div></div>
+    <div class="price">$320–400/nt</div>
+  </div>
+  <div class="hotel splurge">
+    <div class="left"><div class="name">Avant Mar Paros</div><div class="sub">Naoussa area · elite beachfront</div></div>
+    <div class="price">$400+/nt</div>
+  </div>
+</div>
+
+<div class="info">Base in Naoussa (chic, nightlife). Parikia is cheaper but less special. Don't stay on Antiparos.</div>
+<div class="warn">Restaurants in Naoussa now require 2–3 day advance booking in August. Book hero dinners on Day 1.</div>
+
+<!-- DAY 1 -->
+<div class="day-header">
+  <div><div class="day">Day 1 · Thu Aug 13</div><div class="title">Ferry arrival, Naoussa harbor evening</div></div>
+</div>
+
+<div class="spot afternoon">
+  <div class="type">Arrival</div>
+  <div class="name">Parikia Port (Paros)</div>
+  <div class="meta"><span>From Santorini · SeaJets or Blue Star</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Taxi to Naoussa</span> · 15 min · <span class="cost">€25</span></span></div>
+<div class="link"><span class="link-pill">or <span class="mode">Local bus</span> · 25 min · <span class="cost">€2</span></span></div>
+
+<div class="spot sleep">
+  <div class="type">Check in</div>
+  <div class="name">Naoussa hotel</div>
+  <div class="meta"><span>Book restaurant reservations now for tomorrow + day after</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · 10 min · pedestrianized</span></div>
+
+<div class="spot afternoon">
+  <div class="type">Wander</div>
+  <div class="name">Naoussa old town alleys</div>
+  <div class="meta"><span>Whitewashed labyrinth · boutiques · cafés</span><span class="cost">free</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · 5 min to harbor</span></div>
+
+<div class="spot evening">
+  <div class="type">Sunset drink</div>
+  <div class="name">Naoussa harbor café</div>
+  <div class="meta"><span>Fishing boats · caldera light · pick any table</span><span class="cost">€8 cocktail</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · harbor</span></div>
+
+<div class="spot evening hero">
+  <div class="type">Dinner · book ahead</div>
+  <div class="name">Sigi Ikthios</div>
+  <div class="meta"><span>Naoussa harbor · upscale seafood on the water</span><span class="cost">€55/pp</span></div>
+</div>
+
+<div class="spot sleep"><div class="type">Sleep</div><div class="name">Hotel</div></div>
+
+<!-- DAY 2 -->
+<div class="day-header">
+  <div><div class="day">Day 2 · Fri Aug 14</div><div class="title">Kolymbithres beach + Naoussa night</div></div>
+</div>
+
+<div class="spot morning">
+  <div class="type">Breakfast</div>
+  <div class="name">Almond Bakery</div>
+  <div class="meta"><span>Naoussa · pistachio + matcha croissants</span><span class="cost">€8</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · 3 min to harbor</span></div>
+
+<div class="spot morning hero">
+  <div class="type">Water taxi</div>
+  <div class="name">Water taxi → Kolymbithres</div>
+  <div class="meta"><span>10 min · lunar granite rock formations</span><span class="cost">€6 round-trip</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Beach day</span></span></div>
+
+<div class="spot morning hero">
+  <div class="type">Beach</div>
+  <div class="name">Kolymbithres</div>
+  <div class="meta"><span>Shallow warm water · shaped rocks · iconic</span><span class="cost">Loungers €15/pair</span></div>
+  <div class="desc">Book a bed at Kolymbithres Beach Bar. Bring water — kiosk cash only.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Water taxi</span> back · 10 min</span></div>
+
+<div class="spot afternoon">
+  <div class="type">Lunch</div>
+  <div class="name">Harbor taverna</div>
+  <div class="meta"><span>Grilled octopus + Greek salad + house wine</span><span class="cost">€30/pp</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span></span></div>
+
+<div class="spot afternoon">
+  <div class="type">Rest</div>
+  <div class="name">Hotel pool + siesta</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · 5 min</span></div>
+
+<div class="spot evening hero">
+  <div class="type">Dinner · book ahead</div>
+  <div class="name">Yemeni</div>
+  <div class="meta"><span>Naoussa · cozy · slow-cooked meats</span><span class="cost">€50/pp</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> to harbor</span></div>
+
+<div class="spot night">
+  <div class="type">Nightlife · solo</div>
+  <div class="name">Linardo (pink door) + Barbarossa</div>
+  <div class="meta"><span>Naoussa harbor · house till dawn · table-dancing</span><span class="cost">Drinks €12–18</span></div>
+</div>
+
+<div class="spot sleep"><div class="type">Sleep</div><div class="name">Hotel · late</div></div>
+
+<!-- DAY 3 -->
+<div class="day-header">
+  <div><div class="day">Day 3 · Sat Aug 15</div><div class="title">Antiparos boat day + Naoussa cocktails</div></div>
+</div>
+
+<div class="spot morning">
+  <div class="type">Breakfast</div>
+  <div class="name">Fotis All Day Bar</div>
+  <div class="meta"><span>Naoussa · café by day</span><span class="cost">€10</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Taxi to Pounta</span> · 25 min · <span class="cost">€30</span></span></div>
+
+<div class="link"><span class="link-pill"><span class="mode">Small ferry Pounta → Antiparos</span> · 7 min · <span class="cost">€2</span></span></div>
+
+<div class="spot morning hero">
+  <div class="type">Day trip</div>
+  <div class="name">Antiparos</div>
+  <div class="meta"><span>Charter a boat: Despotiko caves + coves + swim stops</span><span class="cost">Boat charter €70–100/pp</span></div>
+  <div class="desc">Or rent a car/ATV on Antiparos and explore Soros beach + village. Chill day.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Ferry + taxi</span> back · 40 min · <span class="cost">€35</span></span></div>
+
+<div class="spot afternoon">
+  <div class="type">Rest</div>
+  <div class="name">Hotel pool</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span></span></div>
+
+<div class="spot evening">
+  <div class="type">Dinner</div>
+  <div class="name">Mario or Taverna Glafkos</div>
+  <div class="meta"><span>Naoussa · classic Greek</span><span class="cost">€40/pp</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span></span></div>
+
+<div class="spot night">
+  <div class="type">Nightlife · solo</div>
+  <div class="name">Sante / Itria / Fotis (cocktail circuit)</div>
+  <div class="meta"><span>Naoussa · chic bars · lower-key than Linardo</span><span class="cost">€14 cocktail</span></div>
+</div>
+
+<div class="spot sleep"><div class="type">Sleep</div><div class="name">Hotel</div></div>
+
+<!-- DAY 4 -->
+<div class="day-header">
+  <div><div class="day">Day 4 · Sun Aug 16</div><div class="title">Best beach + slow farewell</div></div>
+</div>
+
+<div class="spot morning">
+  <div class="type">Slow morning</div>
+  <div class="name">Almond Bakery + hotel pool</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Taxi</span> to Santa Maria · 15 min · <span class="cost">€20</span></span></div>
+
+<div class="spot morning hero">
+  <div class="type">Beach · best sand on the island</div>
+  <div class="name">Santa Maria (or Golden Beach)</div>
+  <div class="meta"><span>Long sandy stretch · beach club</span><span class="cost">Sunbeds €25/pair · lunch €35/pp</span></div>
+  <div class="desc">Sante beach club or Punda. Book a bed. Windsurfers love Golden Beach.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Taxi</span> back · 15 min · <span class="cost">€20</span></span></div>
+
+<div class="spot afternoon">
+  <div class="type">Rest</div>
+  <div class="name">Hotel + last Naoussa alley walk</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Drive/Taxi</span> to Piso Livadi · 25 min · <span class="cost">€30</span></span></div>
+
+<div class="spot evening hero">
+  <div class="type">Farewell dinner</div>
+  <div class="name">Ouzeri Halaris</div>
+  <div class="meta"><span>Piso Livadi · seaside seafood · worth the drive</span><span class="cost">€45/pp</span></div>
+  <div class="desc">Alternative: Sama (Naoussa modern) or Siparos (Santa Maria) if you don't want to travel.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Taxi</span> back</span></div>
+
+<div class="spot sleep"><div class="type">Sleep</div><div class="name">Hotel · last Paros night</div></div>
+
+<!-- DAY 5 -->
+<div class="day-header">
+  <div><div class="day">Day 5 · Mon Aug 17</div><div class="title">Blue Star ferry to Athens</div></div>
+</div>
+
+<div class="spot morning">
+  <div class="type">Check out</div>
+  <div class="name">Hotel → Parikia Port</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Taxi</span> · 15 min · <span class="cost">€25</span></span></div>
+
+<div class="link"><span class="link-pill"><span class="mode">Blue Star Ferry</span> Paros → Piraeus · 3h 15m · <span class="cost">€35</span></span></div>
+
+<div class="warn">Take Blue Star (stable), not SeaJets — meltemi risk highest for this leg. Protects your flight tomorrow.</div>
+
+<div class="spot afternoon" style="border-left-color: var(--accent);">
+  <div class="type">Next stop</div>
+  <div class="name">→ Athens (buffer night)</div>
+</div>
+
+<div class="info">Paros budget for 3 people (4 nights): Hotel ~$900 · Boat + water taxis ~$400 · Beach ~$200 · Food ~$700 · Nightlife ~$150 · <strong>Total ~$2,350</strong></div>
+
+</div>
+</body>
+</html>

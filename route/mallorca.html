@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mallorca — Europe 2026</title>
+<style>
+  :root {
+    --primary: #1e5f8b;
+    --primary-dark: #164059;
+    --accent: #d97706;
+    --bg: #fef9f2;
+    --card: #ffffff;
+    --text: #1c1917;
+    --muted: #78716c;
+    --border: #e7e5e4;
+    --edge: #cbd5e1;
+    --morning: #fbbf24;
+    --afternoon: #f97316;
+    --evening: #7c3aed;
+    --night: #1e3a8a;
+    --sleep: #64748b;
+    --hero: #dc2626;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; font-size: 15px; }
+  .container { max-width: 640px; margin: 0 auto; padding: 20px 24px 80px; }
+  .back { display: inline-flex; align-items: center; gap: 6px; color: var(--primary); text-decoration: none; font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 6px; margin-bottom: 20px; }
+  .back:hover { background: rgba(30,95,139,0.08); }
+  header.city-header { text-align: center; padding: 20px 0 32px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+  .country-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); font-weight: 700; }
+  header.city-header h1 { font-size: 40px; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; margin-top: 4px; }
+  header.city-header .dates { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); font-weight: 700; margin: 40px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
+  .hotels { display: flex; flex-direction: column; gap: 8px; }
+  .hotel { background: var(--card); border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid var(--border); gap: 12px; }
+  .hotel .left { flex: 1; min-width: 0; }
+  .hotel .name { font-weight: 700; font-size: 15px; }
+  .hotel .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .hotel .price { font-weight: 700; color: var(--accent); font-size: 14px; white-space: nowrap; }
+  .hotel.recommended { border-color: #fbbf24; background: #fef9e7; }
+  .hotel.recommended .name:after { content: " ★"; color: #b45309; }
+  .hotel.splurge { border-color: #a78bfa; background: #f5f3ff; }
+  .hotel.splurge .price { color: #7c3aed; }
+  .day-header { background: var(--primary); color: white; padding: 14px 20px; border-radius: 12px; margin: 32px 0 4px; display: flex; justify-content: space-between; align-items: baseline; }
+  .day-header .day { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9; }
+  .day-header .title { font-size: 17px; font-weight: 700; }
+  .spot { background: var(--card); border-radius: 12px; padding: 14px 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border-left: 4px solid var(--primary); position: relative; }
+  .spot.morning { border-left-color: var(--morning); }
+  .spot.afternoon { border-left-color: var(--afternoon); }
+  .spot.evening { border-left-color: var(--evening); }
+  .spot.night { border-left-color: var(--night); background: #1e3a8a; color: white; }
+  .spot.night .type { color: rgba(255,255,255,0.7); }
+  .spot.night .meta { color: rgba(255,255,255,0.85); }
+  .spot.sleep { border-left-color: var(--sleep); background: #f8fafc; }
+  .spot.hero { border-left-color: var(--hero); }
+  .spot.hero .name:after { content: " ★"; color: var(--hero); }
+  .spot .type { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 700; }
+  .spot .name { font-size: 17px; font-weight: 700; margin-top: 2px; }
+  .spot .meta { font-size: 12px; color: var(--muted); margin-top: 4px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .spot .meta .cost { color: var(--accent); font-weight: 700; }
+  .spot .desc { font-size: 13px; color: var(--text); margin-top: 8px; line-height: 1.5; }
+  .spot.night .desc { color: rgba(255,255,255,0.9); }
+  .link { padding: 8px 0; display: flex; justify-content: center; position: relative; }
+  .link:before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--edge); z-index: 0; }
+  .link-pill { background: var(--card); border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px; font-size: 12px; color: var(--muted); z-index: 1; display: inline-flex; align-items: center; gap: 8px; }
+  .link-pill .mode { font-weight: 700; color: var(--text); }
+  .link-pill .cost { color: var(--accent); font-weight: 700; }
+  .info { background: #dbeafe; border-left: 3px solid var(--primary); padding: 10px 14px; border-radius: 8px; font-size: 13px; color: #1e3a8a; margin: 12px 0; }
+  .warn { background: #fee2e2; border-left: 3px solid #dc2626; padding: 10px 14px; border-radius: 8px; font-size: 13px; color: #7f1d1d; margin: 12px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<a href="index.html" class="back">← Route</a>
+
+<header class="city-header">
+  <div class="country-tag">Spain · Balearics · Stop 2</div>
+  <h1>Mallorca</h1>
+  <div class="dates">5 nights · Aug 1 – Aug 6 · Palma base</div>
+</header>
+
+<div class="section-label">Where you sleep</div>
+<div class="hotels">
+  <div class="hotel recommended">
+    <div class="left"><div class="name">Hotel Almudaina</div><div class="sub">Palma Old Town · 9.2 rating · central</div></div>
+    <div class="price">$220/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left"><div class="name">Hotel Saratoga</div><div class="sub">Palma edge · rooftop pool</div></div>
+    <div class="price">$288/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left"><div class="name">Palacio Ca Sa Galesa</div><div class="sub">La Calatrava · 16th-c building</div></div>
+    <div class="price">$280–350/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left"><div class="name">Hotel Hostal Cuba</div><div class="sub">Santa Catalina · iconic + rooftop</div></div>
+    <div class="price">$250–300/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left"><div class="name">Nivia Born Boutique</div><div class="sub">Palma center · 9.3 rating</div></div>
+    <div class="price">$240–290/nt</div>
+  </div>
+  <div class="hotel">
+    <div class="left"><div class="name">Airbnb: Palma Old Town flat</div><div class="sub">2BR w/ kitchen · balcony</div></div>
+    <div class="price">$180–260/nt</div>
+  </div>
+  <div class="hotel splurge">
+    <div class="left"><div class="name">Jumeirah Port Sóller</div><div class="sub">Cliffside · outside Palma (splurge night)</div></div>
+    <div class="price">$600+/nt</div>
+  </div>
+</div>
+
+<div class="warn">Avoid: Magaluf (party strip, aggressive tourism). Do NOT base the family there.</div>
+<div class="info">Rental car mandatory. Book automatic transmission NOW — they sell out first. ~€45–70/day. Pick up at PMI.</div>
+
+<!-- DAY 1 -->
+<div class="day-header">
+  <div><div class="day">Day 1 · Sat Aug 1</div><div class="title">Fly in, pick up car, easy Palma evening</div></div>
+</div>
+
+<div class="spot morning">
+  <div class="type">Arrival</div>
+  <div class="name">Palma Airport (PMI)</div>
+  <div class="meta"><span>From Barcelona · Vueling 1h 10m</span></div>
+</div>
+<div class="link"><span class="link-pill"><span class="mode">Rental car pickup</span> · at PMI · <span class="cost">€45–70/day</span></span></div>
+<div class="link"><span class="link-pill"><span class="mode">Drive</span> to Palma Old Town · 15 min · <span class="cost">parking €25/day</span></span></div>
+
+<div class="spot sleep">
+  <div class="type">Check in</div>
+  <div class="name">Palma Old Town hotel</div>
+  <div class="meta"><span>Park at hotel or in ZBE-approved lot</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · 10 min · <span class="cost">free</span></span></div>
+
+<div class="spot afternoon">
+  <div class="type">Wander</div>
+  <div class="name">Palma Cathedral (La Seu) exterior</div>
+  <div class="meta"><span>Gothic marvel · sunset light</span><span class="cost">free (exterior)</span></div>
+  <div class="desc">Interior + rooftop terraces: pre-book €18–32/pp. Optional on recovery day.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · 5 min</span></div>
+
+<div class="spot afternoon">
+  <div class="type">Stroll</div>
+  <div class="name">Passeig del Born + Casco Antiguo</div>
+  <div class="meta"><span>Shopping · Plaça Major · gelato</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · 10 min</span></div>
+
+<div class="spot evening hero">
+  <div class="type">Dinner</div>
+  <div class="name">La Bóveda</div>
+  <div class="meta"><span>La Calatrava · traditional Spanish celler</span><span class="cost">€30–40/pp</span></div>
+  <div class="desc">Historic atmospheric room. Order pescado a la sal.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · 5 min</span></div>
+
+<div class="spot sleep">
+  <div class="type">Sleep</div>
+  <div class="name">Back to hotel</div>
+</div>
+
+<!-- DAY 2 -->
+<div class="day-header">
+  <div><div class="day">Day 2 · Sun Aug 2</div><div class="title">South coast family beach day</div></div>
+</div>
+
+<div class="spot morning">
+  <div class="type">Breakfast</div>
+  <div class="name">Ca'n Joan de s'Aigo</div>
+  <div class="meta"><span>Palma · essential ensaïmada + hot chocolate</span><span class="cost">€8</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Drive</span> south · 50 min · <span class="cost">fuel €10</span></span></div>
+
+<div class="spot morning hero">
+  <div class="type">Beach</div>
+  <div class="name">Mondragó / S'Amarador</div>
+  <div class="meta"><span>Sandy · shallow · family-safe</span><span class="cost">Sunbeds €18/pair · parking €8</span></div>
+  <div class="desc">Arrive by 10 AM for parking. Bring water — beach kiosks cash-only.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Drive</span> · 15 min</span></div>
+
+<div class="spot afternoon">
+  <div class="type">Lunch</div>
+  <div class="name">S'Embat chiringuito</div>
+  <div class="meta"><span>Ses Covetes · sand-floor beach shack</span><span class="cost">€25/pp</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Drive</span> · 10 min</span></div>
+
+<div class="spot afternoon">
+  <div class="type">Beach</div>
+  <div class="name">Cala Llombards</div>
+  <div class="meta"><span>Scenic + swimmable · quieter than the Instagram coves</span><span class="cost">free</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Drive</span> back to Palma · 50 min</span></div>
+
+<div class="spot evening">
+  <div class="type">Dinner</div>
+  <div class="name">Bar Joan Frau</div>
+  <div class="meta"><span>Palma · best patatas bravas on the island</span><span class="cost">€25/pp</span></div>
+</div>
+
+<div class="spot sleep">
+  <div class="type">Sleep</div>
+  <div class="name">Hotel</div>
+</div>
+
+<!-- DAY 3 -->
+<div class="day-header">
+  <div><div class="day">Day 3 · Mon Aug 3</div><div class="title">Tramuntana loop — the beauty day</div></div>
+</div>
+
+<div class="warn">Never leave visible bags in your rental car — even in "safe" village lots. Trunk only.</div>
+
+<div class="spot morning">
+  <div class="type">Breakfast</div>
+  <div class="name">Hotel or Santa Catalina café</div>
+  <div class="meta"><span>Fuel up, pack water</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Drive</span> · 25 min via MA-1130 · <span class="cost">fuel €8</span></span></div>
+
+<div class="spot morning hero">
+  <div class="type">Village</div>
+  <div class="name">Valldemossa</div>
+  <div class="meta"><span>Cobbled streets · Chopin's monastery</span><span class="cost">Monastery €10/pp · parking €6</span></div>
+  <div class="desc">Try coca de patata (potato pastry) at Ca'n Molinas.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Drive</span> · 20 min on MA-10 coast road</span></div>
+
+<div class="spot afternoon hero">
+  <div class="type">Village + lunch</div>
+  <div class="name">Deià</div>
+  <div class="meta"><span>Cliffside artist village · sea views</span><span class="cost">Lunch €40/pp</span></div>
+  <div class="desc">Lunch at Ca's Patró March (feet in the water at Cala Deià, book ahead) or Sa Fonda in the village.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Drive</span> · 25 min</span></div>
+
+<div class="spot afternoon">
+  <div class="type">Town + harbor</div>
+  <div class="name">Sóller + Port de Sóller</div>
+  <div class="meta"><span>Plaça · vintage tram to port · swim</span><span class="cost">Tram €7</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Drive</span> back to Palma · 45 min</span></div>
+
+<div class="spot evening hero">
+  <div class="type">Dinner · Michelin</div>
+  <div class="name">Marc Fosh</div>
+  <div class="meta"><span>Palma · Michelin Mediterranean</span><span class="cost">€90/pp</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · 10 min</span></div>
+
+<div class="spot night">
+  <div class="type">Nightlife · solo</div>
+  <div class="name">Brooklyn Club</div>
+  <div class="meta"><span>Santa Catalina · underground house/techno</span><span class="cost">€10–15 cover</span></div>
+</div>
+
+<div class="spot sleep">
+  <div class="type">Sleep</div>
+  <div class="name">Hotel · late</div>
+</div>
+
+<!-- DAY 4 -->
+<div class="day-header">
+  <div><div class="day">Day 4 · Tue Aug 4</div><div class="title">Es Trenc + Purobeach + nightlife pocket</div></div>
+</div>
+
+<div class="warn">Es Trenc: arrive by 9:30 AM or don't bother. Parking fills, sunbeds vanish.</div>
+
+<div class="spot morning">
+  <div class="type">Very early start</div>
+  <div class="name">Hotel → coffee to-go</div>
+  <div class="meta"><span>Depart by 8:30 AM</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Drive</span> · 45 min south · <span class="cost">parking €10</span></span></div>
+
+<div class="spot morning hero">
+  <div class="type">Beach · crown jewel</div>
+  <div class="name">Es Trenc</div>
+  <div class="meta"><span>White sand · turquoise · Caribbean-style</span><span class="cost">Sunbeds €25/pair</span></div>
+  <div class="desc">Leave by 1 PM before the crowd apocalypse. Bring lunch or eat at Es Trenc chiringuitos.</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Drive</span> · 50 min back toward Palma</span></div>
+
+<div class="spot afternoon">
+  <div class="type">Rest</div>
+  <div class="name">Hotel pool + shower</div>
+  <div class="meta"><span>Reset for the evening</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Drive/Taxi</span> to Illetas · 15 min · <span class="cost">taxi €20</span></span></div>
+
+<div class="spot evening hero">
+  <div class="type">Sunset · beach club</div>
+  <div class="name">Purobeach Illetas</div>
+  <div class="meta"><span>Luxury loungers · DJ · cocktails</span><span class="cost">Cover/min spend €40/pp</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Taxi</span> back to Palma · 15 min · <span class="cost">€20</span></span></div>
+
+<div class="spot evening hero">
+  <div class="type">Dinner · Michelin · Book ahead</div>
+  <div class="name">DINS Santi Taura</div>
+  <div class="meta"><span>Palma · tiny, hero-tier tasting menu</span><span class="cost">€110/pp</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Taxi</span> to Lío · <span class="cost">€12</span></span></div>
+
+<div class="spot night">
+  <div class="type">Nightlife · solo</div>
+  <div class="name">Lío Mallorca</div>
+  <div class="meta"><span>Pacha group · cabaret + club · strict dress code</span><span class="cost">Cover €30–50</span></div>
+</div>
+
+<div class="spot sleep">
+  <div class="type">Sleep</div>
+  <div class="name">Hotel · late</div>
+</div>
+
+<!-- DAY 5 -->
+<div class="day-header">
+  <div><div class="day">Day 5 · Wed Aug 5</div><div class="title">Recovery day</div></div>
+</div>
+
+<div class="spot morning">
+  <div class="type">Sleep in</div>
+  <div class="name">Late brunch at hotel</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span></span></div>
+
+<div class="spot morning">
+  <div class="type">Optional</div>
+  <div class="name">Palma Cathedral rooftop terraces</div>
+  <div class="meta"><span>Bay views · pre-book</span><span class="cost">€32/pp</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> · 15 min to Santa Catalina</span></div>
+
+<div class="spot afternoon">
+  <div class="type">Market + café</div>
+  <div class="name">Mercat de Santa Catalina</div>
+  <div class="meta"><span>Locals · lunch spots inside</span><span class="cost">€15/pp</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span> back · 20 min</span></div>
+
+<div class="spot afternoon">
+  <div class="type">Rest</div>
+  <div class="name">Hotel pool / shopping Passeig del Born</div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span></span></div>
+
+<div class="spot evening">
+  <div class="type">Rooftop drinks</div>
+  <div class="name">De Tokio a Lima (Hotel Can Alomar)</div>
+  <div class="meta"><span>Asian-Med fusion · sunset terrace</span><span class="cost">€12 cocktail</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">Walk</span></span></div>
+
+<div class="spot evening">
+  <div class="type">Dinner · casual</div>
+  <div class="name">The Duke or Botànic</div>
+  <div class="meta"><span>Palma · relaxed local</span><span class="cost">€35/pp</span></div>
+</div>
+
+<div class="spot sleep"><div class="type">Sleep</div><div class="name">Hotel</div></div>
+
+<!-- DAY 6 -->
+<div class="day-header">
+  <div><div class="day">Day 6 · Thu Aug 6</div><div class="title">Return car, fly to Nice — EXIT SPAIN before eclipse pressure</div></div>
+</div>
+
+<div class="spot morning">
+  <div class="type">Check out + return</div>
+  <div class="name">Return rental car at PMI</div>
+  <div class="meta"><span>Fill up fuel on the way (€5 cheaper than airport)</span></div>
+</div>
+
+<div class="link"><span class="link-pill"><span class="mode">easyJet</span> to Nice · 1h 30m · <span class="cost">$80–140</span></span></div>
+
+<div class="spot afternoon" style="border-left-color: var(--accent);">
+  <div class="type">Next stop</div>
+  <div class="name">→ Nice</div>
+</div>
+
+<div class="info">Mallorca budget summary for 3 people (5 nights): Hotel ~$1,200 · Car+fuel+parking ~$500 · Beach/activities ~$400 · Food ~$900 · <strong>Total ~$3,000</strong></div>
+
+</div>
+</body>
+</html>

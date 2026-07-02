@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Europe Summer 2026 — Master Trip Plan</title>
+<style>
+  :root {
+    --primary: #1e5f8b;
+    --primary-dark: #164059;
+    --accent: #d97706;
+    --accent-light: #fed7aa;
+    --bg: #fef9f2;
+    --card: #ffffff;
+    --text: #1c1917;
+    --muted: #78716c;
+    --border: #e7e5e4;
+    --family: #059669;
+    --family-bg: #d1fae5;
+    --solo: #7c3aed;
+    --solo-bg: #ede9fe;
+    --both: #0284c7;
+    --both-bg: #dbeafe;
+    --hero: #b45309;
+    --hero-bg: #fef3c7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* Sticky nav */
+  nav.top {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+  }
+  nav.top .container { display: flex; align-items: center; gap: 24px; overflow-x: auto; }
+  nav.top .brand { font-weight: 700; color: var(--primary); font-size: 15px; white-space: nowrap; }
+  nav.top a { color: var(--muted); text-decoration: none; font-size: 14px; white-space: nowrap; padding: 4px 8px; border-radius: 6px; transition: all 0.2s; }
+  nav.top a:hover { background: var(--bg); color: var(--primary); }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 80px 0 60px;
+    margin-bottom: 60px;
+  }
+  .hero h1 { font-size: 44px; font-weight: 800; margin-bottom: 16px; letter-spacing: -0.5px; }
+  .hero .subtitle { font-size: 18px; opacity: 0.9; margin-bottom: 40px; max-width: 700px; }
+  .hero .route {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    font-size: 15px; font-weight: 500;
+  }
+  .hero .route .stop {
+    background: rgba(255,255,255,0.15);
+    padding: 8px 14px; border-radius: 20px;
+    backdrop-filter: blur(4px);
+  }
+  .hero .route .arrow { opacity: 0.6; }
+  .hero .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px; margin-top: 40px;
+    padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.2);
+  }
+  .hero .stat .num { font-size: 32px; font-weight: 700; }
+  .hero .stat .label { font-size: 13px; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* Sections */
+  section { margin-bottom: 80px; }
+  section h2 {
+    font-size: 32px; font-weight: 800; color: var(--primary);
+    margin-bottom: 8px; letter-spacing: -0.3px;
+  }
+  section .lead { font-size: 17px; color: var(--muted); margin-bottom: 32px; max-width: 800px; }
+  section h3 {
+    font-size: 22px; font-weight: 700; margin: 40px 0 16px;
+    color: var(--text); padding-bottom: 8px; border-bottom: 2px solid var(--accent-light);
+  }
+  section h4 { font-size: 17px; font-weight: 700; margin: 24px 0 12px; color: var(--primary-dark); }
+
+  /* City header */
+  .city-hero {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border-top: 6px solid var(--accent);
+    margin-bottom: 32px;
+  }
+  .city-hero .country { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+  .city-hero h2 { color: var(--primary); margin: 4px 0 12px; }
+  .city-hero .tagline { font-size: 18px; color: var(--text); font-weight: 500; margin-bottom: 16px; }
+  .city-hero .meta { display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; color: var(--muted); }
+  .city-hero .meta span strong { color: var(--text); font-weight: 700; }
+
+  /* Cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border: 1px solid var(--border);
+  }
+  .card .title { font-weight: 700; font-size: 16px; margin-bottom: 6px; color: var(--text); }
+  .card .sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .card .price { font-weight: 700; color: var(--accent); font-size: 15px; }
+  .card .desc { font-size: 14px; color: var(--text); line-height: 1.5; margin-top: 8px; }
+  .card .rating { display: inline-block; background: var(--hero-bg); color: var(--hero); padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; margin-left: 6px; }
+
+  /* Tags */
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .tag.family { background: var(--family-bg); color: var(--family); }
+  .tag.solo { background: var(--solo-bg); color: var(--solo); }
+  .tag.both { background: var(--both-bg); color: var(--both); }
+  .tag.hero { background: var(--hero-bg); color: var(--hero); }
+  .tag.warn { background: var(--danger-bg); color: var(--danger); }
+
+  /* Day timeline */
+  .day {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    border-left: 4px solid var(--primary);
+  }
+  .day-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+  .day-num { font-weight: 800; color: var(--primary); font-size: 15px; }
+  .day-date { color: var(--muted); font-size: 14px; }
+  .day-loc { font-size: 20px; font-weight: 700; margin-top: 4px; }
+  .day-body { color: var(--text); font-size: 15px; line-height: 1.7; margin-top: 8px; }
+  .day-body strong { color: var(--primary-dark); }
+  .day-body .row { display: flex; gap: 12px; margin: 8px 0; align-items: flex-start; }
+  .day-body .row .lbl { font-weight: 700; min-width: 90px; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.3px; }
+  .day-body .row .val { flex: 1; }
+
+  /* Tables */
+  table {
+    width: 100%; border-collapse: collapse; background: var(--card);
+    border-radius: 12px; overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    font-size: 14px;
+  }
+  th { background: var(--primary); color: white; text-align: left; padding: 14px; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+  td { padding: 14px; border-top: 1px solid var(--border); vertical-align: top; }
+  tr:hover td { background: var(--bg); }
+
+  /* Checklist */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 16px; background: var(--card); border-radius: 8px;
+    margin-bottom: 8px; border: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .checklist input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; cursor: pointer; accent-color: var(--primary); }
+  .checklist li.done { opacity: 0.5; text-decoration: line-through; }
+  .checklist .priority { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-right: 6px; }
+  .checklist .p1 { background: var(--danger-bg); color: var(--danger); }
+  .checklist .p2 { background: var(--hero-bg); color: var(--hero); }
+  .checklist .p3 { background: var(--both-bg); color: var(--both); }
+
+  /* Callouts */
+  .callout {
+    background: var(--hero-bg);
+    border-left: 4px solid var(--accent);
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin: 16px 0;
+  }
+  .callout.warn { background: var(--danger-bg); border-color: var(--danger); }
+  .callout.info { background: var(--both-bg); border-color: var(--both); }
+  .callout .head { font-weight: 700; margin-bottom: 4px; }
+
+  /* Lists inside body */
+  ul.plain { list-style: none; padding: 0; }
+  ul.plain li { padding: 6px 0 6px 20px; position: relative; font-size: 15px; }
+  ul.plain li:before { content: "•"; color: var(--accent); position: absolute; left: 0; font-weight: 700; font-size: 20px; line-height: 1; top: 6px; }
+
+  ul.bullets { list-style: none; padding: 0; margin: 8px 0; }
+  ul.bullets li { padding: 4px 0 4px 18px; position: relative; font-size: 14px; }
+  ul.bullets li:before { content: "→"; color: var(--accent); position: absolute; left: 0; font-weight: 700; }
+
+  /* Grid utility */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+
+  /* Bottom decorative footer */
+  footer { padding: 40px 0; text-align: center; color: var(--muted); font-size: 14px; border-top: 1px solid var(--border); margin-top: 60px; }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 32px; }
+    section h2 { font-size: 26px; }
+    .city-hero { padding: 24px; }
+    nav.top .container { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="container">
+    <span class="brand">Europe 2026</span>
+    <a href="#overview">Overview</a>
+    <a href="#flights">Flights</a>
+    <a href="#itinerary">Itinerary</a>
+    <a href="#barcelona">Barcelona</a>
+    <a href="#mallorca">Mallorca</a>
+    <a href="#nice">Nice</a>
+    <a href="#santorini">Santorini</a>
+    <a href="#paros">Paros</a>
+    <a href="#athens">Athens</a>
+    <a href="#logistics">Logistics</a>
+    <a href="#booking">Booking</a>
+    <a href="#packing">Packing</a>
+    <a href="#risks">Risks</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <h1>Europe Summer 2026</h1>
+    <p class="subtitle">A 21-day family Mediterranean trip — beach, views, beautiful cities by day, with real nightlife pockets by night. Synthesized from Gemini + ChatGPT deep research + your ChatGPT thread.</p>
+    <div class="route">
+      <span class="stop">JFK</span><span class="arrow">→</span>
+      <span class="stop">Barcelona</span><span class="arrow">→</span>
+      <span class="stop">Mallorca</span><span class="arrow">→</span>
+      <span class="stop">Nice</span><span class="arrow">→</span>
+      <span class="stop">Santorini</span><span class="arrow">→</span>
+      <span class="stop">Paros</span><span class="arrow">→</span>
+      <span class="stop">Athens</span><span class="arrow">→</span>
+      <span class="stop">JFK</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">21</div><div class="label">Days</div></div>
+      <div class="stat"><div class="num">6</div><div class="label">Cities/Islands</div></div>
+      <div class="stat"><div class="num">3</div><div class="label">Countries</div></div>
+      <div class="stat"><div class="num">6</div><div class="label">Flights</div></div>
+      <div class="stat"><div class="num">2</div><div class="label">Ferries</div></div>
+      <div class="stat"><div class="num">$5.5k</div><div class="label">Est. per person</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <h2>The Big Decisions</h2>
+  <p class="lead">Both Gemini and ChatGPT converge on this plan. These are your locked calls.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="title">Flight scenario: SKIP Morocco this trip</div>
+      <p class="desc">Save the prepaid business-class NYC↔Morocco tickets for a dedicated Morocco trip in December 2026. Using them now burns 2+ travel days on positioning flights and consumes a multi-thousand-dollar asset on a route where a $200–500 direct economy fare exists. Fly NYC→Barcelona direct.</p>
+    </div>
+    <div class="card">
+      <div class="title">Route: Barcelona → Mallorca → Nice → Santorini → Paros → Athens</div>
+      <p class="desc">Open-jaw ticket: inbound BCN, outbound ATH. Front-loads Spain to clear the Aug 12 solar eclipse gridlock. Uses each stop for what it does best. Ends in Greece so the long-haul home is one clean nonstop.</p>
+    </div>
+    <div class="card">
+      <div class="title">Dates: Jul 29 – Aug 18, 2026</div>
+      <p class="desc">Depart Wed Jul 29. Exit Spain by Aug 6 (before eclipse pressure builds). Insert an Athens buffer night Aug 17 so meltemi winds can't sabotage your flight home Aug 18.</p>
+    </div>
+    <div class="card">
+      <div class="title">Greek Island #2: Paros (Naoussa base)</div>
+      <p class="desc">Beats Naxos, Milos, and Ios for your trio. Naoussa is like a more sophisticated Mykonos: whitewashed alleys and boutique restaurants for mom and sis by day, house-music harbor clubs for you by night.</p>
+    </div>
+    <div class="card">
+      <div class="title">Balearic pick: Mallorca (not Ibiza)</div>
+      <p class="desc">Palma Old Town gives mom the comfort/food, the Tramuntana villages give sis the photo spots, and Palma nightlife gives you an option without turning the whole leg into a party island. Rental car mandatory.</p>
+    </div>
+    <div class="card">
+      <div class="title">Riviera base: Nice (not Amalfi, not Croatia)</div>
+      <p class="desc">Amalfi's stairs and August crowds are the opposite of family-friendly. Croatia is beautiful but too fragmented logistically. Nice is a flat, walkable base with SNCF trains to Monaco, Villefranche, Cap-Ferrat, Èze, and Antibes.</p>
+    </div>
+    <div class="card">
+      <div class="title">Santorini: 2 nights, views only</div>
+      <p class="desc">Not the best beach island — it's the visual splurge. Stay in Firostefani for caldera views without Oia's cruise-crowd madness. One catamaran cruise, one hero dinner, then leave.</p>
+    </div>
+    <div class="card">
+      <div class="title">Cuts: Madrid, Marbella, Marseille, Amalfi, Croatia, Athens sightseeing</div>
+      <p class="desc">Wrong vibe or wrong logistics for this exact family brief. Athens gets a buffer night at the airport hotel — not a sightseeing stop.</p>
+    </div>
+  </div>
+
+  <div class="callout warn" style="margin-top:24px">
+    <div class="head">Aug 12, 2026 Solar Eclipse — the trip-defining constraint</div>
+    A total solar eclipse crosses northern Spain and the Balearics. Amadeus data shows booking surges of 290%+ in eclipse-path destinations. Mallorca, Barcelona, and Madrid are all in the pressure zone. This itinerary exits Spain by <strong>Aug 6</strong> and lands you on Santorini (outside the eclipse path) on Aug 11.
+  </div>
+</section>
+
+<!-- FLIGHTS -->
+<section id="flights">
+  <h2>Flight Plan</h2>
+  <p class="lead">All 6 legs, prices, airlines, and booking deadlines. Book everything in the next 48 hours — you're at 27 days out and inventory is compressing.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Route</th>
+        <th>Best carriers</th>
+        <th>Type</th>
+        <th>Target price (1-way, econ)</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Wed Jul 29</td>
+        <td><strong>JFK → BCN</strong></td>
+        <td>Delta, American, LEVEL, Norse Atlantic</td>
+        <td>Nonstop, ~7h 34m overnight</td>
+        <td>$500–700</td>
+        <td>Delta preferred if within a small premium — avoid LCC bag-fee creep for a transatlantic. Aim for evening departure to sleep on plane.</td>
+      </tr>
+      <tr>
+        <td>Sat Aug 1</td>
+        <td><strong>BCN → PMI</strong></td>
+        <td>Vueling, Iberia, Ryanair</td>
+        <td>Nonstop, ~1h</td>
+        <td>$50–100</td>
+        <td>Pre-buy checked bag or "Priority" — LCC sizer traps are €60 at the gate. Morning flight so you arrive Palma with the day.</td>
+      </tr>
+      <tr>
+        <td>Thu Aug 6</td>
+        <td><strong>PMI → NCE</strong></td>
+        <td>easyJet, Iberia</td>
+        <td>Nonstop, ~1h 30m</td>
+        <td>$80–150</td>
+        <td>Only a few frequencies per week on this route — book fast.</td>
+      </tr>
+      <tr>
+        <td>Tue Aug 11</td>
+        <td><strong>NCE → JTR</strong></td>
+        <td>easyJet direct if operating, else Aegean via ATH</td>
+        <td>2h 40m direct, or 5–6h via ATH</td>
+        <td>$150–250</td>
+        <td><strong>Verify TODAY:</strong> easyJet direct is ~2/week seasonal. If your date works, big time-saver. Otherwise Aegean's Athens connection is reliable.</td>
+      </tr>
+      <tr>
+        <td>Thu Aug 13</td>
+        <td><strong>JTR → PAS (ferry)</strong></td>
+        <td>SeaJets SuperJet (fast, bouncy) or Blue Star (slow, stable)</td>
+        <td>2h SeaJets / 3h Blue Star</td>
+        <td>€35–65 ($40–70)</td>
+        <td>Book via <strong>ferryhopper.com</strong>. Meltemi winds can cancel SeaJets — have Blue Star as fallback.</td>
+      </tr>
+      <tr>
+        <td>Mon Aug 17</td>
+        <td><strong>PAS → ATH (ferry)</strong></td>
+        <td>Blue Star Ferries</td>
+        <td>~3h 15m</td>
+        <td>€35 ($40)</td>
+        <td>Take Blue Star, not SeaJets, for this leg — meltemi risk is highest for this timing. Buffer night at ATH hotel.</td>
+      </tr>
+      <tr>
+        <td>Tue Aug 18</td>
+        <td><strong>ATH → JFK</strong></td>
+        <td>Delta, American, Emirates, United</td>
+        <td>Nonstop, ~11h day flight</td>
+        <td>$400–600</td>
+        <td>Book a DAY flight (late morning / early afternoon departure) so you sleep in your own bed that night — kills jet lag.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout" style="margin-top:24px">
+    <div class="head">Total estimated flight cost for 3 people</div>
+    Transatlantic legs: ~$2,700–3,900 for 3.<br>
+    Intra-Europe legs: ~$600–1,500 for 3.<br>
+    Ferries: ~$240 for 3 across 2 legs.<br>
+    <strong>All-in: ~$3,500–5,600 for 3 travelers in economy.</strong> Open-jaw ticketing (BCN in, ATH out) is often cheaper than separate one-ways — check Skyscanner "multi-city."
+  </div>
+</section>
+
+<!-- ITINERARY -->
+<section id="itinerary">
+  <h2>Day-by-Day: The Full 21 Days</h2>
+  <p class="lead">Tags: <span class="tag family">family day</span> <span class="tag solo">solo/night</span> <span class="tag both">both</span>. Recovery days built in on Aug 5, Aug 9, Aug 16.</p>
+
+  <div class="day">
+    <div class="day-head">
+      <div><div class="day-num">Day 1</div><div class="day-loc">JFK Overnight → Barcelona</div></div>
+      <div class="day-date">Wed Jul 29</div>
+    </div>
+    <div class="day-body">
+      <div class="row"><div class="lbl">Evening</div><div class="val">Depart JFK on the nonstop to Barcelona (~7h 34m). Sleep on the plane. Eat at the airport before boarding to skip plane food.</div></div>
+      <span class="tag both">both</span>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-head">
+      <div><div class="day-num">Day 2</div><div class="day-loc">Barcelona — arrival & slow reset</div></div>
+      <div class="day-date">Thu Jul 30</div>
+    </div>
+    <div class="day-body">
+      <div class="row"><div class="lbl">Morning</div><div class="val">Arrive BCN. Aerobús or fixed-rate taxi (~€35) to your Eixample or El Born hotel. Check in / nap.</div></div>
+      <div class="row"><div class="lbl">Afternoon</div><div class="val">Late breakfast at a local specialty coffee spot (Nomad Coffee or Ugot). Slow walk from Passeig de Gràcia through the Gothic Quarter to Port Vell.</div></div>
+      <div class="row"><div class="lbl">Evening</div><div class="val">Sunset walk along Barceloneta boardwalk. Early dinner (Spanish "early" is 8:30 PM). Sleep hard.</div></div>
+      <div class="row"><div class="lbl">Dinner</div><div class="val"><strong>Bar Cañete</strong> — hero tapas dinner. Book 30+ days ahead if you can.</div></div>
+      <span class="tag family">family day</span>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-head">
+      <div><div class="day-num">Day 3</div><div class="day-loc">Barcelona — city beach + views</div></div>
+      <div class="day-date">Fri Jul 31</div>
+    </div>
+    <div class="day-body">
+      <div class="row"><div class="lbl">Morning</div><div class="val">Coffee in Born. Sagrada Familia exterior (skip interior unless pre-booked — but not the point of this trip). Passeig de Gràcia architecture walk.</div></div>
+      <div class="row"><div class="lbl">Afternoon</div><div class="val"><strong>Bogatell or Nova Icària beach</strong> — cleaner, less chaotic than Barceloneta. Grab paella at a chiringuito.</div></div>
+      <div class="row"><div class="lbl">Late afternoon</div><div class="val">Taxi to <strong>Bunkers del Carmel</strong> one hour before sunset — 360° panoramic view of the city and sea.</div></div>
+      <div class="row"><div class="lbl">Dinner</div><div class="val"><strong>Casa Luz</strong> (Eixample) or <strong>El Xampanyet</strong> (El Born, standing-room institution).</div></div>
+      <div class="row"><div class="lbl">Night (solo)</div><div class="val"><strong>Opium</strong> beachfront superclub — reggaeton/hip-hop/house rotation. Clubs don't fill until 2 AM. Get on guest list online.</div></div>
+      <span class="tag both">both</span>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-head">
+      <div><div class="day-num">Day 4</div><div class="day-loc">Barcelona → Palma de Mallorca</div></div>
+      <div class="day-date">Sat Aug 1</div>
+    </div>
+    <div class="day-body">
+      <div class="row"><div class="lbl">Morning</div><div class="val">Fly <strong>BCN → PMI</strong> on Vueling (~1h). Pick up rental car at PMI (<em>automatic transmission</em> — book weeks ahead).</div></div>
+      <div class="row"><div class="lbl">Afternoon</div><div class="val">Drive 15 min to Palma Old Town hotel. Light exploration: Palma Cathedral exterior, Passeig del Born, ice cream.</div></div>
+      <div class="row"><div class="lbl">Evening</div><div class="val">Sunset from Es Baluard rampart or hotel rooftop.</div></div>
+      <div class="row"><div class="lbl">Dinner</div><div class="val"><strong>La Bóveda</strong> (traditional, near marina) or <strong>Aromata</strong> for something more refined.</div></div>
+      <span class="tag family">family day</span>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-head">
+      <div><div class="day-num">Day 5</div><div class="day-loc">Mallorca — south-coast family beach</div></div>
+      <div class="day-date">Sun Aug 2</div>
+    </div>
+    <div class="day-body">
+      <div class="row"><div class="lbl">Morning</div><div class="val">Drive south to <strong>Mondragó / S'Amarador</strong> — sandy, shallow, family-friendly. Not the Instagram-famous rocky cove, which is a trap in August.</div></div>
+      <div class="row"><div class="lbl">Lunch</div><div class="val">Beach shack at Ses Covetes or drive to <strong>S'Embat</strong> chiringuito.</div></div>
+      <div class="row"><div class="lbl">Afternoon</div><div class="val">Cala Llombards for late swim (scenic, easier than the influencer coves).</div></div>
+      <div class="row"><div class="lbl">Dinner</div><div class="val">Back in Palma — <strong>Bar Joan Frau</strong> for the best patatas bravas on the island.</div></div>
+      <span class="tag family">family day</span>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-head">
+      <div><div class="day-num">Day 6</div><div class="day-loc">Mallorca — Tramuntana loop (the beauty day)</div></div>
+      <div class="day-date">Mon Aug 3</div>
+    </div>
+    <div class="day-body">
+      <div class="row"><div class="lbl">Full day</div><div class="val">Rental car loop through the Serra de Tramuntana: <strong>Valldemossa</strong> (monastery + café) → <strong>Deià</strong> (cliffside artist village, lunch overlooking sea) → <strong>Sóller / Port de Sóller</strong> (harbor + old town + vintage tram).</div></div>
+      <div class="row"><div class="lbl">Route back</div><div class="val">Loop back via Fornalutx if time. Drive time: ~3h total not counting stops.</div></div>
+      <div class="row"><div class="lbl">Dinner</div><div class="val"><strong>Marc Fosh</strong> (Michelin, Palma) or <strong>Fera</strong>. This is the beauty-day payoff dinner.</div></div>
+      <div class="row"><div class="lbl">Night (solo)</div><div class="val"><strong>Brooklyn Club</strong> in Santa Catalina for underground house/techno with a mature crowd.</div></div>
+      <span class="tag both">both</span>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-head">
+      <div><div class="day-num">Day 7</div><div class="day-loc">Mallorca — hero beach + nightlife pocket</div></div>
+      <div class="day-date">Tue Aug 4</div>
+    </div>
+    <div class="day-body">
+      <div class="row"><div class="lbl">Morning</div><div class="val"><strong>Es Trenc</strong> — arrive by 9:30 AM to secure parking + sunbeds. Caribbean-style white sand, turquoise water. Leave by 1 PM before the crowd apocalypse.</div></div>
+      <div class="row"><div class="lbl">Afternoon</div><div class="val">Back to Palma, hotel pool / shopping.</div></div>
+      <div class="row"><div class="lbl">Sunset</div><div class="val"><strong>Purobeach Illetas</strong> — luxury beach club, cocktails, DJ set.</div></div>
+      <div class="row"><div class="lbl">Dinner</div><div class="val"><strong>DINS Santi Taura</strong> — Michelin, tiny, book NOW. If sold out: <strong>El Camino</strong> (no rez, counter seating).</div></div>
+      <div class="row"><div class="lbl">Night (solo)</div><div class="val"><strong>Lío Mallorca</strong> — high-end cabaret dinner that transitions into elite nightclub. Strict dress code.</div></div>
+      <span class="tag both">both</span>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-head">
+      <div><div class="day-num">Day 8</div><div class="day-loc">Mallorca — recovery day</div></div>
+      <div class="day-date">Wed Aug 5</div>
+    </div>
+    <div class="day-body">
+      <div class="row"><div class="lbl">Morning</div><div class="val">Sleep in. Brunch at a Santa Catalina market café. <strong>Ensaïmada</strong> at Ca'n Joan de s'Aigo.</div></div>
+      <div class="row"><div class="lbl">Afternoon</div><div class="val">Palma shopping (Passeig del Born). Hotel pool.</div></div>
+      <div class="row"><div class="lbl">Optional</div><div class="val">Cathedral terraces tour (reopened 2024, incredible bay views) — if energy permits.</div></div>
+      <div class="row"><div class="lbl">Dinner</div><div class="val">Casual: <strong>The Duke</strong> or <strong>Botànic</strong>. Palma rooftop drinks after — Hostal Cuba or Nakar.</div></div>
+      <span class="tag family">family day</span>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-head">
+      <div><div class="day-num">Day 9</div><div class="day-loc">Mallorca → Nice</div></div>
+      <div class="day-date">Thu Aug 6</div>
+    </div>
+    <div class="day-body">
+      <div class="row"><div class="lbl">Morning</div><div class="val">Return rental car. Fly <strong>PMI → NCE</strong> on easyJet (~1h 30m). <strong>Critical: this is your exit from Spain before the eclipse chaos hits.</strong></div></div>
+      <div class="row"><div class="lbl">Afternoon</div><div class="val">Arrive NCE, take the <strong>L2 Tram</strong> (€1.50, ~20 min) to central Nice. Check into Carré d'Or hotel.</div></div>
+      <div class="row"><div class="lbl">Evening</div><div class="val">Slow walk along Promenade des Anglais. Old Nice wander.</div></div>
+      <div class="row"><div class="lbl">Dinner</div><div class="val"><strong>La Merenda</strong> (Vieux Nice, cash only, no phones, handwritten menu — the most honest cooking in Nice) or <strong>Chez Davia</strong>.</div></div>
+      <span class="tag family">family day</span>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-head">
+      <div><div class="day-num">Day 10</div><div class="day-loc">Nice — Villefranche & Cap-Ferrat</div></div>
+      <div class="day-date">Fri Aug 7</div>
+    </div>
+    <div class="day-body">
+      <div class="row"><div class="lbl">Morning</div><div class="val">SNCF coastal train to <strong>Villefranche-sur-Mer</strong> (~10 min). Swim at <strong>Plage des Marinières</strong> (sandy, safe, no pebbles).</div></div>
+      <div class="row"><div class="lbl">Lunch</div><div class="val">Waterfront in Villefranche.</div></div>
+      <div class="row"><div class="lbl">Afternoon</div><div class="val">Walk or taxi to <strong>Cap-Ferrat</strong>. Plage de Paloma or Plage de la Passable — swim, café, sun.</div></div>
+      <div class="row"><div class="lbl">Sunset</div><div class="val">Back to Nice, walk up Castle Hill (free elevator) for coastal panorama.</div></div>
+      <div class="row"><div class="lbl">Dinner</div><div class="val"><strong>Le Plongeoir</strong> — perched on a rock over the sea. <strong>Book the moment their 60-day window opens.</strong></div></div>
+      <div class="row"><div class="lbl">Night (solo)</div><div class="val"><strong>Waka Bar</strong> — sea-view terrace, house/hip-hop, social crowd.</div></div>
+      <span class="tag both">both</span>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-head">
+      <div><div class="day-num">Day 11</div><div class="day-loc">Nice — Èze + Monaco day trip</div></div>
+      <div class="day-date">Sat Aug 8</div>
+    </div>
+    <div class="day-body">
+      <div class="row"><div class="lbl">Morning</div><div class="val">Train or bus to <strong>Èze Village</strong> — medieval hilltop, Jardin Exotique with cliff-edge views. 2h max.</div></div>
+      <div class="row"><div class="lbl">Afternoon</div><div class="val">Continue to <strong>Monaco</strong> (~20 min train from Nice). Monte Carlo Casino square, harbor mega-yacht viewing. Keep it short — the beauty play is coast + views, not "doing" Monaco.</div></div>
+      <div class="row"><div class="lbl">Dinner</div><div class="val">Back in Nice — <strong>Flaveur</strong> (Michelin, hero dinner) or <strong>JAN</strong> (Michelin fine dining).</div></div>
+      <div class="row"><div class="lbl">Night (solo)</div><div class="val"><strong>High Club</strong> (Sat night, promenade, house/techno, cover €10–20).</div></div>
+      <span class="tag both">both</span>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-head">
+      <div><div class="day-num">Day 12</div><div class="day-loc">Nice — beach club recovery day</div></div>
+      <div class="day-date">Sun Aug 9</div>
+    </div>
+    <div class="day-body">
+      <div class="row"><div class="lbl">Morning</div><div class="val">Late breakfast. Rent padded sunbeds at <strong>Ruhl Plage</strong> — Nice's pebble beach is unusable barefoot; a beach club is mandatory for comfort.</div></div>
+      <div class="row"><div class="lbl">Afternoon</div><div class="val">Slow. Ice cream at Fenocchio (Vieux Nice). Optional promenade bike or e-scooter ride.</div></div>
+      <div class="row"><div class="lbl">Dinner</div><div class="val"><strong>Chez Acchiardo</strong> (family-run bistro, beef stew with ravioli) or <strong>Bistrot d'Antoine</strong>.</div></div>
+      <div class="row"><div class="lbl">Evening</div><div class="val">Cocktails at <strong>Babel Babel</strong> rooftop or Cours Saleya.</div></div>
+      <span class="tag family">family day</span>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-head">
+      <div><div class="day-num">Day 13</div><div class="day-loc">Nice — Antibes / Cannes</div></div>
+      <div class="day-date">Mon Aug 10</div>
+    </div>
+    <div class="day-body">
+      <div class="row"><div class="lbl">Morning</div><div class="val">SNCF train to <strong>Antibes</strong> (~25 min). Old town, Picasso museum exterior, ramparts walk.</div></div>
+      <div class="row"><div class="lbl">Afternoon</div><div class="val">Continue to <strong>Cannes</strong> (~15 more min) — Croisette walk, Le Suquet old town, beach quick swim.</div></div>
+      <div class="row"><div class="lbl">Dinner</div><div class="val"><strong>Le Chantecler</strong> at Le Negresco or <strong>La Petite Maison</strong> (Niçoise institution).</div></div>
+      <div class="row"><div class="lbl">Night (solo, optional)</div><div class="val">Old Nice bar wander — Wayne's, Ma Nolan's, Cours Saleya bars.</div></div>
+      <span class="tag both">both</span>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-head">
+      <div><div class="day-num">Day 14</div><div class="day-loc">Nice → Santorini</div></div>
+      <div class="day-date">Tue Aug 11</div>
+    </div>
+    <div class="day-body">
+      <div class="row"><div class="lbl">Morning</div><div class="val">Fly <strong>NCE → JTR</strong>. If easyJet direct is operating (2h 40m), take it. Otherwise Aegean via Athens (5–6h total).</div></div>
+      <div class="row"><div class="lbl">Afternoon</div><div class="val">Arrive JTR. <strong>Pre-arranged hotel transfer</strong> — the island has <40 taxis, hailing one is nearly impossible.</div></div>
+      <div class="row"><div class="lbl">Evening</div><div class="val">Check into <strong>Firostefani</strong> caldera-view hotel. Sunset from your terrace — do NOT go fight the Oia crowds tonight.</div></div>
+      <div class="row"><div class="lbl">Dinner</div><div class="val"><strong>Metaxi Mas</strong> (Exo Gonia) — widely considered the best food on the island. No caldera view — that's the point.</div></div>
+      <span class="tag family">family day</span>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-head">
+      <div><div class="day-num">Day 15</div><div class="day-loc">Santorini — the visual splurge day</div></div>
+      <div class="day-date">Wed Aug 12</div>
+    </div>
+    <div class="day-body">
+      <div class="row"><div class="lbl">Note</div><div class="val"><span class="tag warn">eclipse day</span> Santorini is OUTSIDE the eclipse path. Nothing to arrange. Meanwhile Spain is in gridlock — you dodged it.</div></div>
+      <div class="row"><div class="lbl">Morning</div><div class="val">Slow breakfast with caldera view. Walk from Firostefani to Fira along the caldera path (~30 min).</div></div>
+      <div class="row"><div class="lbl">Afternoon</div><div class="val"><strong>Semi-private catamaran cruise</strong> (5–6h). Sails past Red Beach, White Beach, hot springs. Includes lunch + swim stops. Ends at sunset in the caldera.</div></div>
+      <div class="row"><div class="lbl">Evening</div><div class="val">Cruise dinner on board (typical package) or <strong>Selene</strong> (18th-century monastery, inventive Greek) back on land.</div></div>
+      <div class="row"><div class="lbl">Night (solo)</div><div class="val"><strong>KooKoo Bar</strong> (Oia, rooftop, house music) or <strong>Two Brothers Bar</strong> (Fira, chaotic, younger crowd).</div></div>
+      <span class="tag both">both</span>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-head">
+      <div><div class="day-num">Day 16</div><div class="day-loc">Santorini → Paros</div></div>
+      <div class="day-date">Thu Aug 13</div>
+    </div>
+    <div class="day-body">
+      <div class="row"><div class="lbl">Morning</div><div class="val">Skaros Rock hike from Imerovigli (early, before heat). Or slow morning at hotel.</div></div>
+      <div class="row"><div class="lbl">Midday</div><div class="val"><strong>Ferry JTR → PAS</strong>. SeaJets (~2h) if seas calm; Blue Star (~3h, more stable) if meltemi is blowing. Take motion sickness meds either way.</div></div>
+      <div class="row"><div class="lbl">Afternoon</div><div class="val">Arrive Paros. Transfer to <strong>Naoussa</strong> (10 min from Parikia port). Check into hotel. Harbor stroll.</div></div>
+      <div class="row"><div class="lbl">Dinner</div><div class="val"><strong>Sigi Ikthios</strong> — directly on the water, upscale seafood. Book ahead.</div></div>
+      <span class="tag family">family day</span>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-head">
+      <div><div class="day-num">Day 17</div><div class="day-loc">Paros — Kolymbithres & Naoussa alleys</div></div>
+      <div class="day-date">Fri Aug 14</div>
+    </div>
+    <div class="day-body">
+      <div class="row"><div class="lbl">Morning</div><div class="val"><strong>Water taxi from Naoussa (~10 min)</strong> to <strong>Kolymbithres</strong> — lunar granite rock formations, shallow warm water. Iconic photo spot.</div></div>
+      <div class="row"><div class="lbl">Afternoon</div><div class="val">Water taxi back. Nap. Naoussa whitewashed alley wander — boutiques, cafés, sister's photo dream.</div></div>
+      <div class="row"><div class="lbl">Dinner</div><div class="val"><strong>Yemeni</strong> (cozy, slow-cooked meats, book ahead) or <strong>Sama</strong>.</div></div>
+      <div class="row"><div class="lbl">Night (solo)</div><div class="val"><strong>Linardo</strong> (famous pink door, waterside, house music till dawn) → <strong>Barbarossa</strong> (dinner + table-dancing party transition).</div></div>
+      <span class="tag both">both</span>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-head">
+      <div><div class="day-num">Day 18</div><div class="day-loc">Paros — Antiparos day</div></div>
+      <div class="day-date">Sat Aug 15</div>
+    </div>
+    <div class="day-body">
+      <div class="row"><div class="lbl">Full day</div><div class="val">Boat charter or ferry to <strong>Antiparos</strong>. Explore <strong>Despotiko sea caves</strong>, untouched coves, lunch at a beach taverna. Chill day.</div></div>
+      <div class="row"><div class="lbl">Alternative</div><div class="val">If seas rough: rent ATV/small car and drive to <strong>Lefkes</strong> mountain village (pristine, no crowds).</div></div>
+      <div class="row"><div class="lbl">Dinner</div><div class="val"><strong>Mario</strong> or <strong>Taverna Glafkos</strong> (harbor).</div></div>
+      <div class="row"><div class="lbl">Night (solo)</div><div class="val"><strong>Pounda Beach Club</strong> day-party (if timing works) or <strong>Sante / Itria / Fotis</strong> Naoussa cocktails.</div></div>
+      <span class="tag solo">solo/night</span>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-head">
+      <div><div class="day-num">Day 19</div><div class="day-loc">Paros — recovery + best beach day</div></div>
+      <div class="day-date">Sun Aug 16</div>
+    </div>
+    <div class="day-body">
+      <div class="row"><div class="lbl">Morning</div><div class="val">Hotel pool. Slow breakfast at <strong>Almond Bakery</strong> (pistachio croissants).</div></div>
+      <div class="row"><div class="lbl">Afternoon</div><div class="val"><strong>Santa Maria</strong> or <strong>Golden Beach</strong> — the actual best sand beaches on the island. Rent a bed, order drinks.</div></div>
+      <div class="row"><div class="lbl">Dinner</div><div class="val">Farewell island dinner — <strong>Ouzeri Halaris</strong> (Piso Livadi, worth the drive) or harbor seafood in Naoussa.</div></div>
+      <span class="tag family">family day</span>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-head">
+      <div><div class="day-num">Day 20</div><div class="day-loc">Paros → Athens (buffer night)</div></div>
+      <div class="day-date">Mon Aug 17</div>
+    </div>
+    <div class="day-body">
+      <div class="row"><div class="lbl">Midday</div><div class="val"><strong>Blue Star Ferry PAS → Piraeus</strong> (~3h 15m). Blue Star is meltemi-stable — critical for protecting tomorrow's transatlantic.</div></div>
+      <div class="row"><div class="lbl">Afternoon</div><div class="val">Taxi or metro from Piraeus to <strong>Sofitel Athens Airport</strong> (attached to terminal). Rest, pool, pack for long-haul.</div></div>
+      <div class="row"><div class="lbl">Optional</div><div class="val">If energy permits: quick Uber to Plaka + Acropolis view from a rooftop bar. Skip only if you're wiped.</div></div>
+      <div class="row"><div class="lbl">Dinner</div><div class="val">Hotel restaurant or <strong>Kuzina</strong> (Plaka, Acropolis view) if you go into town.</div></div>
+      <span class="tag both">both</span>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-head">
+      <div><div class="day-num">Day 21</div><div class="day-loc">Athens → JFK (home)</div></div>
+      <div class="day-date">Tue Aug 18</div>
+    </div>
+    <div class="day-body">
+      <div class="row"><div class="lbl">Late morning</div><div class="val">Day flight <strong>ATH → JFK</strong> (~11h nonstop). Sleep in own bed that night — jet lag minimized.</div></div>
+      <span class="tag both">both</span>
+    </div>
+  </div>
+</section>
+
+<!-- BARCELONA -->
+<section id="barcelona">
+  <div class="city-hero">
+    <div class="country">Spain · Stop 1</div>
+    <h2>Barcelona</h2>
+    <div class="tagline">Your trip opener: tapas, architecture, and a beachfront superclub before you head to the islands.</div>
+    <div class="meta">
+      <span><strong>3 nights</strong> · Jul 30 – Aug 1</span>
+      <span><strong>Base:</strong> Eixample</span>
+      <span><strong>Transport:</strong> Walk + Metro</span>
+    </div>
+  </div>
+
+  <h3>Where to stay</h3>
+  <p><strong>Best neighborhood:</strong> Eixample (wide grid streets, safe, upscale, walkable). <strong>Runner-up:</strong> El Born (medieval charm, trendy, noisier). <strong>Avoid:</strong> La Rambla, Raval, and the tourist saturation zones — sketchy at night, pickpocket-heavy.</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="title">Praktik Èssens <span class="rating">9.0</span></div>
+      <div class="sub">Eixample · value pick</div>
+      <div class="price">~$216/night</div>
+      <div class="desc">Best value-to-location ratio. Elegant, quiet, walkable to Passeig de Gràcia. Booking sentiment "Wonderful."</div>
+    </div>
+    <div class="card">
+      <div class="title">H10 Casa Mimosa <span class="rating">9.1</span></div>
+      <div class="sub">Eixample · rooftop pool</div>
+      <div class="price">$280–320/night</div>
+      <div class="desc">Rooftop pool with view of Casa Milà. Refined, exceptionally safe.</div>
+    </div>
+    <div class="card">
+      <div class="title">Seventy Barcelona <span class="rating">9.0</span></div>
+      <div class="sub">Eixample · design-forward</div>
+      <div class="price">$250–300/night</div>
+      <div class="desc">Striking aesthetic, indoor/outdoor pools, excellent spa. Perfect base for mom.</div>
+    </div>
+    <div class="card">
+      <div class="title">Yurbban Ramblas Boutique <span class="rating">9.0</span></div>
+      <div class="sub">El Born · chic design</div>
+      <div class="price">$260–300/night</div>
+      <div class="desc">Highly walkable to Gothic Quarter. Excellent breakfast. Choose if you want charm over grid-elegance.</div>
+    </div>
+    <div class="card">
+      <div class="title">Cotton House Hotel <span class="rating">splurge</span></div>
+      <div class="sub">Eixample · Autograph Collection</div>
+      <div class="price">$450–550/night</div>
+      <div class="desc">Peerless luxury and design. The splurge option if you want to start big.</div>
+    </div>
+    <div class="card">
+      <div class="title">Airbnb: "Luxury Eixample Flat"</div>
+      <div class="sub">Near Passeig de Gràcia</div>
+      <div class="price">$200–250/night</div>
+      <div class="desc">Multiple bedrooms + kitchen if you want more elbow room for 3.</div>
+    </div>
+  </div>
+
+  <h3>What to do</h3>
+  <div class="grid-2">
+    <div>
+      <h4>Must-do with family <span class="tag family">family</span></h4>
+      <ul class="plain">
+        <li>Sagrada Familia exterior (skip interior — not this trip's vibe)</li>
+        <li>Gothic Quarter + El Born café walk</li>
+        <li>Passeig de Gràcia + Casa Batlló/Milà exterior</li>
+        <li>Port Vell sunset stroll</li>
+        <li>Santa Caterina Market or tapas crawl off the tourist spine</li>
+        <li>Barceloneta boardwalk (skip the actual sand for Bogatell)</li>
+      </ul>
+    </div>
+    <div>
+      <h4>The signature experience <span class="tag hero">hero</span></h4>
+      <ul class="plain">
+        <li><strong>Bunkers del Carmel at sunset</strong> — taxi up 1h before sunset. 360° panoramic view of the entire city and Mediterranean. Bring wine and snacks. Free.</li>
+      </ul>
+      <h4>Best beaches</h4>
+      <ul class="plain">
+        <li><strong>Bogatell / Nova Icària</strong> — cleaner, less chaotic than Barceloneta</li>
+        <li>Barceloneta only if you want the beach-bar chaos vibe</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Where to eat</h3>
+  <h4>Hero dinners <span class="tag hero">book now</span></h4>
+  <div class="cards">
+    <div class="card">
+      <div class="title">Bar Cañete</div>
+      <div class="sub">El Raval edge · high-end tapas</div>
+      <div class="desc">Counter seating. Essential booking. <strong>Order:</strong> Pan con Tomate, lobster croquettes.</div>
+    </div>
+    <div class="card">
+      <div class="title">Paco Meralgo</div>
+      <div class="sub">Eixample · elevated traditional</div>
+      <div class="desc">Sharper urban tapas. Razor clams + beef tenderloin unmatched.</div>
+    </div>
+    <div class="card">
+      <div class="title">Disfrutar</div>
+      <div class="sub">Eixample · Michelin 3-star</div>
+      <div class="desc">If you want fireworks and can get in. Reservation window opens months ahead.</div>
+    </div>
+    <div class="card">
+      <div class="title">Casa Luz</div>
+      <div class="sub">Eixample · modern Catalan</div>
+      <div class="desc">Terrace, tasting-menu-style, mid-price.</div>
+    </div>
+  </div>
+
+  <h4>Local gems</h4>
+  <div class="cards">
+    <div class="card">
+      <div class="title">El Xampanyet</div>
+      <div class="sub">El Born · historic tavern</div>
+      <div class="desc">Standing-room institution. Cava + anchovies. Iconic.</div>
+    </div>
+    <div class="card">
+      <div class="title">Quimet & Quimet</div>
+      <div class="sub">Poble Sec · conservas</div>
+      <div class="desc">Famous for high-end canned seafood and montaditos.</div>
+    </div>
+    <div class="card">
+      <div class="title">Cal Pep</div>
+      <div class="sub">El Born · seafood</div>
+      <div class="desc">Kitchen dictates the menu based on daily catch. No menu, just eat.</div>
+    </div>
+    <div class="card">
+      <div class="title">La Cova Fumada</div>
+      <div class="sub">Barceloneta · classic tapas</div>
+      <div class="desc">Home of the "bomba." Rough, real, cheap.</div>
+    </div>
+    <div class="card">
+      <div class="title">La Pubilla</div>
+      <div class="sub">Gràcia · market lunch</div>
+      <div class="desc">Definitive spot for traditional Catalan lunch.</div>
+    </div>
+  </div>
+
+  <h4>Breakfast / café / rooftop</h4>
+  <ul class="plain">
+    <li><strong>Nomad Coffee</strong> (Eixample) — arguably best coffee in the city</li>
+    <li><strong>Ugot</strong> (Eixample) — brunch plates + pastries</li>
+    <li><strong>Ayre Hotel Rosellón rooftop</strong> — most direct view of Sagrada Familia over drinks</li>
+  </ul>
+
+  <div class="callout">
+    <div class="head">The one dish you can't leave without eating</div>
+    A proper <strong>bomba de la Barceloneta</strong> at La Cova Fumada, plus a full tapas crawl in Eixample or Born (not on La Rambla).
+  </div>
+
+  <h3>Nightlife <span class="tag solo">solo</span></h3>
+  <div class="cards">
+    <div class="card">
+      <div class="title">Opium</div>
+      <div class="sub">Beachfront superclub</div>
+      <div class="desc">Best single pick for your reggaeton/afrobeats/hip-hop/house spread. Get on guest list online. Doors open late but doesn't fill until 2 AM.</div>
+    </div>
+    <div class="card">
+      <div class="title">Shôko</div>
+      <div class="sub">Beachfront · restaurant → club</div>
+      <div class="desc">Runner-up. Asian-Med restaurant transitions into a beachfront club.</div>
+    </div>
+    <div class="card">
+      <div class="title">Razzmatazz</div>
+      <div class="sub">Poblenou · warehouse</div>
+      <div class="desc">Massive multi-room. Techno, indie, hip-hop rotating rooms.</div>
+    </div>
+    <div class="card">
+      <div class="title">Sutton / Bling Bling</div>
+      <div class="sub">Sarrià-Sant Gervasi · upscale</div>
+      <div class="desc">Strict dress code (collared shirt, elegant shoes). Older crowd, wealthy vibe.</div>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <div class="head">Nightlife logistics</div>
+    Barcelona clubs don't fill until <strong>2 AM</strong>, close ~6 AM. Dinner at 10 PM is normal. Guest list online for cover discounts. Metro closes ~midnight — take a taxi/Uber back.
+  </div>
+
+  <h3>Getting around</h3>
+  <ul class="plain">
+    <li><strong>Airport → city:</strong> Aerobús (~€6, 30 min to Plaça Catalunya) or fixed-rate taxi (~€35–45). Metro L9 Sud works but requires the airport fare product — T-Casual card doesn't cover it.</li>
+    <li><strong>Inside city:</strong> Metro + walking. Occasional taxi/Uber (Cabify is standard).</li>
+    <li>No rental car. Parking is a nightmare, streets narrow.</li>
+  </ul>
+
+  <h3>Local & Reddit tips</h3>
+  <ul class="plain">
+    <li><span class="tag warn">critical</span> <strong>Pickpockets:</strong> the reputation is deserved. Cross-body bags, no phones on café tables, no purses hung on chair backs. Highest alert on Las Ramblas and in the Metro.</li>
+    <li>Don't sleep on La Rambla itself. The gentrified edge of El Born is fine.</li>
+    <li>Restaurants pre-8:30 PM are tourist-only. Locals dine 9–10:30 PM.</li>
+    <li>Sunday: many shops closed. Museums often closed Monday.</li>
+    <li>Beach: no beach bags on umbrellas. Take turns in the water, don't leave stuff.</li>
+    <li>Scam pattern: "friendship bracelets" tied on your wrist by aggressive vendors, then demand payment. Say no firmly.</li>
+  </ul>
+
+  <h3>Money & logistics</h3>
+  <ul class="plain">
+    <li>Euro. Cards/Apple Pay accepted almost everywhere.</li>
+    <li>Tap water: safe. Ask for "una jarra de agua del grifo" — often not offered automatically.</li>
+    <li>Tipping: not required. Round up or leave a few euros for good service. Not U.S.-style 20%.</li>
+    <li>Cover charges: guest list online drops most club covers to €10–20.</li>
+  </ul>
+</section>
+
+<!-- MALLORCA -->
+<section id="mallorca">
+  <div class="city-hero">
+    <div class="country">Spain · Stop 2</div>
+    <h2>Mallorca</h2>
+    <div class="tagline">The Balearic beauty: Tramuntana villages, hidden coves, Palma dinners, and enough nightlife to peel off without turning the trip into a party island.</div>
+    <div class="meta">
+      <span><strong>5 nights</strong> · Aug 1 – Aug 6</span>
+      <span><strong>Base:</strong> Palma Old Town</span>
+      <span><strong>Transport:</strong> Rental car (mandatory)</span>
+    </div>
+  </div>
+
+  <h3>Where to stay</h3>
+  <p><strong>Best neighborhood:</strong> Palma Old Town / La Calatrava — walkable, beautiful, safe. <strong>Runner-up:</strong> Santa Catalina (trendy, expat-heavy, more bars). <strong>Third:</strong> Portixol (sea-adjacent, promenade + beach). <strong>Avoid:</strong> Magaluf (aggressive party tourism, wrong for mom).</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="title">Hotel Almudaina <span class="rating">9.2</span></div>
+      <div class="sub">Palma Old Town</div>
+      <div class="price">~$220/night</div>
+      <div class="desc">Central Old Town, walkable to everything. Excellent for mom's comfort brief.</div>
+    </div>
+    <div class="card">
+      <div class="title">Hotel Saratoga <span class="rating">8.9–9.2</span></div>
+      <div class="sub">Palma Old Town edge</div>
+      <div class="price">~$288/night</div>
+      <div class="desc">Rooftop pool, central location praised across booking platforms.</div>
+    </div>
+    <div class="card">
+      <div class="title">Palacio Ca Sa Galesa <span class="rating">boutique</span></div>
+      <div class="sub">La Calatrava · 16th-century</div>
+      <div class="price">$280–350/night</div>
+      <div class="desc">Historic building, roof terrace, serene ambiance. Mom will love it.</div>
+    </div>
+    <div class="card">
+      <div class="title">Hotel Hostal Cuba <span class="rating">iconic</span></div>
+      <div class="sub">Santa Catalina · trendy</div>
+      <div class="price">$250–300/night</div>
+      <div class="desc">Iconic building, incredible rooftop breakfast, vibrant neighborhood. Choose if you want more bar-scene proximity.</div>
+    </div>
+    <div class="card">
+      <div class="title">Nivia Born Boutique <span class="rating">9.3</span></div>
+      <div class="sub">Palma center</div>
+      <div class="price">$240–290/night</div>
+      <div class="desc">Boutique, chic, quiet.</div>
+    </div>
+    <div class="card">
+      <div class="title">Jumeirah Port Sóller <span class="rating">splurge</span></div>
+      <div class="sub">Port de Sóller · cliffside</div>
+      <div class="price">$600+/night</div>
+      <div class="desc">Elite cliffside luxury. Outside Palma — only if you want to use it as a splurge night, not your base.</div>
+    </div>
+  </div>
+
+  <h3>What to do</h3>
+
+  <h4>The full Tramuntana loop <span class="tag hero">must-do</span></h4>
+  <p>Full day drive: <strong>Valldemossa</strong> (monastery, cobbled streets, café) → <strong>Deià</strong> (cliffside artist village, lunch overlooking sea at Es Racó d'es Teix or Ca's Patró March) → <strong>Sóller</strong> (old town, vintage tram) → <strong>Port de Sóller</strong> (harbor, swim). Return via Fornalutx if time. ~3h driving.</p>
+
+  <h4>Best beaches (actual, not influencer traps)</h4>
+  <div class="cards">
+    <div class="card">
+      <div class="title">Mondragó / S'Amarador</div>
+      <div class="sub">South coast · family-safe</div>
+      <div class="desc">Sandy, shallow, easy. The real family beach. Parking manageable if arrive by 10 AM.</div>
+    </div>
+    <div class="card">
+      <div class="title">Es Trenc</div>
+      <div class="sub">South · Caribbean-style</div>
+      <div class="desc">The crown jewel. White sand, turquoise water. <strong>Arrive by 9:30 AM</strong> or don't bother.</div>
+    </div>
+    <div class="card">
+      <div class="title">Cala Llombards</div>
+      <div class="sub">South-east</div>
+      <div class="desc">Scenic + usable. Better than the Instagram-famous coves for actual swimming.</div>
+    </div>
+    <div class="card">
+      <div class="title">Portixol / Ciutat Jardí</div>
+      <div class="sub">Near Palma</div>
+      <div class="desc">Quick escape from Palma — 10 min drive. Not the prettiest but easy.</div>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <div class="head">Skip these in August</div>
+    <strong>Calo des Moro / Cala s'Almunia</strong> are Instagram-famous rocky coves with brutal August crowds, terrible parking, and long steep descents. Scenic viewpoint stop only — not a beach day.
+  </div>
+
+  <h4>Signature experience <span class="tag hero">hero</span></h4>
+  <p>Charter a half-day <strong>traditional Mallorcan llaüt boat</strong> to explore hidden coves inaccessible by land. Book through a small operator in Port d'Andratx or Palma marina.</p>
+
+  <h4>Optional but great</h4>
+  <ul class="plain">
+    <li>Palma Cathedral (La Seu) — reopened rooftop terraces have exceptional bay views</li>
+    <li>Fundació Miró</li>
+    <li>Bellver Castle for a sunset viewpoint</li>
+    <li>Cap de Formentor viewpoint drive (north, longer)</li>
+  </ul>
+
+  <h3>Where to eat</h3>
+
+  <h4>Hero dinners <span class="tag hero">book now</span></h4>
+  <div class="cards">
+    <div class="card">
+      <div class="title">DINS Santi Taura</div>
+      <div class="sub">Palma · Michelin</div>
+      <div class="desc">Small, hero-tier tasting menu. Book weeks ahead.</div>
+    </div>
+    <div class="card">
+      <div class="title">Marc Fosh</div>
+      <div class="sub">Palma · Michelin, Mediterranean</div>
+      <div class="desc">British chef's take on Mediterranean. Consistent, elegant.</div>
+    </div>
+    <div class="card">
+      <div class="title">Aromata</div>
+      <div class="sub">La Calatrava · traditional</div>
+      <div class="desc">Highly authentic atmospheric celler near the marina.</div>
+    </div>
+    <div class="card">
+      <div class="title">El Camino</div>
+      <div class="sub">Palma center · modern Med</div>
+      <div class="desc">No reservations, counter seating. Elevated, theatrical. Arrive early.</div>
+    </div>
+    <div class="card">
+      <div class="title">Fera</div>
+      <div class="sub">Palma · Mediterranean-Asian</div>
+      <div class="desc">Bold flavors, beautiful room, mid-splurge.</div>
+    </div>
+  </div>
+
+  <h4>Local gems</h4>
+  <div class="cards">
+    <div class="card">
+      <div class="title">La Bóveda</div>
+      <div class="sub">La Calatrava · traditional Spanish</div>
+      <div class="desc">Historic celler feel, authentic tapas.</div>
+    </div>
+    <div class="card">
+      <div class="title">Bar Joan Frau</div>
+      <div class="sub">Palma · tapas</div>
+      <div class="desc">Locals say best patatas bravas on the island.</div>
+    </div>
+    <div class="card">
+      <div class="title">S'Embat</div>
+      <div class="sub">Ses Covetes · beach chiringuito</div>
+      <div class="desc">Bohemian, sand-floor dining near Es Trenc. Perfect for sunset.</div>
+    </div>
+    <div class="card">
+      <div class="title">Assaona Beach Club</div>
+      <div class="sub">Portixol · upscale beach fare</div>
+      <div class="desc">Chic loungers, excellent cocktails, short walk from Palma.</div>
+    </div>
+    <div class="card">
+      <div class="title">Sa Roqueta</div>
+      <div class="sub">Portixol · seafood</div>
+      <div class="desc">Fresh catch, sea view, casual.</div>
+    </div>
+  </div>
+
+  <h4>Breakfast / café / rooftop</h4>
+  <ul class="plain">
+    <li><strong>Ca'n Joan de s'Aigo</strong> — essential ensaïmada + hot chocolate</li>
+    <li>Santa Catalina market-area cafés (Mercat de Santa Catalina)</li>
+    <li><strong>Hostal Cuba rooftop</strong> — breakfast with a view</li>
+    <li><strong>De Tokio a Lima</strong> (Hotel Can Alomar rooftop) — Asian-Med fusion sunset drinks</li>
+    <li><strong>Nakar rooftop</strong> — pool bar + cocktails</li>
+  </ul>
+
+  <div class="callout">
+    <div class="head">The one dish you can't leave without eating</div>
+    Morning <strong>ensaïmada</strong> at Ca'n Joan de s'Aigo + evening full Mallorcan tasting menu at DINS Santi Taura or Marc Fosh.
+  </div>
+
+  <h3>Nightlife <span class="tag solo">solo</span></h3>
+  <div class="cards">
+    <div class="card">
+      <div class="title">Lío Mallorca</div>
+      <div class="sub">Palma marina · Pacha group</div>
+      <div class="desc">High-end glamorous cabaret dinner transitions into elite nightclub. House music. Strict dress code.</div>
+    </div>
+    <div class="card">
+      <div class="title">Brooklyn Club</div>
+      <div class="sub">Santa Catalina</div>
+      <div class="desc">Underground house/techno, mature sophisticated crowd. Less commercial than Lío.</div>
+    </div>
+    <div class="card">
+      <div class="title">Purobeach Illetas</div>
+      <div class="sub">Illetas · day-party</div>
+      <div class="desc">Luxury cabanas + DJ sets. Book a bed. Best pre-sunset.</div>
+    </div>
+    <div class="card">
+      <div class="title">Nikki Beach Mallorca</div>
+      <div class="sub">Magaluf · polished day-party</div>
+      <div class="desc">Do it once for the day-party pillar. Not somewhere to bring mom.</div>
+    </div>
+    <div class="card">
+      <div class="title">Social Club Mallorca</div>
+      <div class="sub">Palma night</div>
+      <div class="desc">Palma-based lounge/club energy without leaving the city.</div>
+    </div>
+  </div>
+
+  <h3>Getting around</h3>
+  <ul class="plain">
+    <li><span class="tag warn">critical</span> <strong>Rental car mandatory.</strong> The best beaches and Tramuntana villages are inaccessible without one. Book <strong>automatic transmission</strong> weeks ahead — they sell out first.</li>
+    <li>Airport → Palma: taxi ~€20–25 (15 min), A1 bus ~€5.</li>
+    <li>Inside Palma: walk. Parking is difficult; leave the car and explore on foot.</li>
+    <li>Watch for zone-restricted streets in Palma Old Town (ZTL/ACIRE).</li>
+  </ul>
+
+  <h3>Local & Reddit tips</h3>
+  <ul class="plain">
+    <li><strong>Instagram coves are traps in August.</strong> The tiny "hidden" coves have zero parking and impossible crowds. Stick to Mondragó / Es Trenc / Cala Llombards.</li>
+    <li><span class="tag warn">warn</span> <strong>Never leave bags visible in your rental car,</strong> even in "safe" beach lots. Trunk-only.</li>
+    <li>Torrent de Pareis and other hardcore hikes are treacherous — mom/sis should skip.</li>
+    <li>Walking through Palma streets in beachwear is fined. Cover up in town.</li>
+    <li>Es Trenc: parking crowd builds after 10 AM. Sunbed rentals ~€20 for two.</li>
+    <li>Chiringuitos often cash-only.</li>
+  </ul>
+
+  <h3>Money & logistics</h3>
+  <ul class="plain">
+    <li>Euro. Cards accepted, but carry €50–100 cash for parking meters + beach kiosks.</li>
+    <li>Tipping: modest, not U.S.-style.</li>
+    <li>Charles Schwab debit best for ATMs (fee refunds). Wise has recent ATM-fee threshold changes — use only if you're already set up.</li>
+  </ul>
+</section>
+
+<!-- NICE -->
+<section id="nice">
+  <div class="city-hero">
+    <div class="country">France · Stop 3</div>
+    <h2>Nice & the French Riviera</h2>
+    <div class="tagline">Elegant ease. One base, five destinations by train. Beaches, hilltop villages, Michelin dinners, and Monaco as a day trip.</div>
+    <div class="meta">
+      <span><strong>5 nights</strong> · Aug 6 – Aug 11</span>
+      <span><strong>Base:</strong> Carré d'Or</span>
+      <span><strong>Transport:</strong> SNCF trains, tram, walking</span>
+    </div>
+  </div>
+
+  <h3>Where to stay</h3>
+  <p><strong>Best neighborhood:</strong> Carré d'Or (central, flat, walkable to Old Town + Promenade). <strong>Runner-up:</strong> Promenade des Anglais (beachfront hotels, more resort feel). <strong>Third:</strong> Vieux Nice edge (charm + noise). <strong>Avoid:</strong> deep west Promenade (long walks back from dinner), airport/Arenas area except for a pre-flight overnight.</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="title">Hotel La Pérouse</div>
+      <div class="sub">Carré d'Or · Castle Hill</div>
+      <div class="price">$250–300/night</div>
+      <div class="desc">Built into Castle Hill, best views of the Baie des Anges. Rooftop pool. Boutique feel.</div>
+    </div>
+    <div class="card">
+      <div class="title">Hyatt Regency Palais</div>
+      <div class="sub">Promenade des Anglais</div>
+      <div class="price">$300–350/night</div>
+      <div class="desc">Iconic facade, indoor/outdoor pool, unhindered sea views. Reliable.</div>
+    </div>
+    <div class="card">
+      <div class="title">Best Western Plus Hôtel Massena <span class="rating">8.5</span></div>
+      <div class="sub">Central Nice</div>
+      <div class="price">$180–220/night</div>
+      <div class="desc">Central, practical, safe pick. Great value.</div>
+    </div>
+    <div class="card">
+      <div class="title">Best Western Hotel Lakmi Nice <span class="rating">8.7</span></div>
+      <div class="sub">Central</div>
+      <div class="price">$170–210/night</div>
+      <div class="desc">Solid value option.</div>
+    </div>
+    <div class="card">
+      <div class="title">Palais Saleya</div>
+      <div class="sub">Vieux Nice edge</div>
+      <div class="price">$200–250/night</div>
+      <div class="desc">Boutique property at the edge of the Old Town. Charm with less noise than deep interior.</div>
+    </div>
+    <div class="card">
+      <div class="title">Palais de la Méditerranée <span class="rating">splurge</span></div>
+      <div class="sub">Promenade · art deco</div>
+      <div class="price">$362+/night</div>
+      <div class="desc">Iconic art deco building on the promenade. Splurge stay.</div>
+    </div>
+    <div class="card">
+      <div class="title">Le Negresco <span class="rating">luxury</span></div>
+      <div class="sub">Promenade · living museum</div>
+      <div class="price">$500+/night</div>
+      <div class="desc">The definitive luxury hotel of Nice. If you're doing one big splurge, do it here.</div>
+    </div>
+    <div class="card">
+      <div class="title">Airbnb: "Riviera Balcony Flat"</div>
+      <div class="sub">Carré d'Or</div>
+      <div class="price">$150–250/night</div>
+      <div class="desc">High concentration of elegant AC apartments with balconies. Great for 3 people who want more space.</div>
+    </div>
+  </div>
+
+  <h3>What to do</h3>
+
+  <h4>Must-do day trips <span class="tag family">family</span></h4>
+  <ul class="plain">
+    <li><strong>Villefranche-sur-Mer</strong> (10 min by train) — sandy Plage des Marinières, best swim beach of the Riviera</li>
+    <li><strong>Cap-Ferrat</strong> — Paloma Beach or Passable, elegant, quiet, splurge-lunch worthy</li>
+    <li><strong>Èze Village</strong> — medieval hilltop, Jardin Exotique, cliff views. Bus 82 or train + shuttle</li>
+    <li><strong>Monaco</strong> (20 min by train) — Monte Carlo Casino square, mega-yacht harbor, keep it short</li>
+    <li><strong>Antibes</strong> (25 min by train) — old town + ramparts + Picasso museum</li>
+    <li><strong>Cannes</strong> (35 min) — Croisette, Le Suquet old town</li>
+  </ul>
+
+  <h4>In Nice itself</h4>
+  <ul class="plain">
+    <li>Old Nice (Vieux Nice) — Cours Saleya market, gelato at Fenocchio</li>
+    <li>Castle Hill (Colline du Château) — free elevator up, panoramic views at sunset</li>
+    <li>Promenade des Anglais bike/scooter ride</li>
+    <li>Cimiez neighborhood — Matisse Museum, olive groves</li>
+    <li>MAMAC (Modern & Contemporary Art) — free entry</li>
+  </ul>
+
+  <h4>Beaches</h4>
+  <div class="cards">
+    <div class="card">
+      <div class="title">Plage des Marinières</div>
+      <div class="sub">Villefranche</div>
+      <div class="desc">Sandy, family-safe, easy swim. The best beach near Nice.</div>
+    </div>
+    <div class="card">
+      <div class="title">Paloma Beach</div>
+      <div class="sub">Cap-Ferrat · splurge</div>
+      <div class="desc">Private beach club, elegant lunch, beautiful cove.</div>
+    </div>
+    <div class="card">
+      <div class="title">Plage de la Passable</div>
+      <div class="sub">Cap-Ferrat · quieter</div>
+      <div class="desc">Chic but less scene-y than Paloma. Great alternative.</div>
+    </div>
+    <div class="card">
+      <div class="title">Ruhl Plage</div>
+      <div class="sub">Nice promenade · club</div>
+      <div class="desc">Rent a padded sunbed for the day. Nice's beach is pebbly — a club is mandatory for comfort.</div>
+    </div>
+    <div class="card">
+      <div class="title">Castel Plage</div>
+      <div class="sub">Nice · scenic</div>
+      <div class="desc">Local pick, scenic over comfort. Bring reef shoes.</div>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <div class="head">Reef shoes are mandatory</div>
+    Nice's beach is <strong>galets</strong> — large smooth pebbles. Walking on them barefoot is painful; entering the water is impossible. Pack reef/water shoes or buy them locally on day 1.
+  </div>
+
+  <h4>The signature experience <span class="tag hero">hero</span></h4>
+  <p><strong>Swim in Villefranche, apéro at Cap-Ferrat, dinner in Nice.</strong> A slow Riviera sunset walk back along the Promenade des Anglais. This is what the trip is about.</p>
+
+  <h3>Where to eat</h3>
+
+  <h4>Hero dinners <span class="tag hero">book now</span></h4>
+  <div class="cards">
+    <div class="card">
+      <div class="title">Le Plongeoir</div>
+      <div class="sub">Port Quarter · Mediterranean</div>
+      <div class="desc">Dramatically perched on a rock over the sea. <strong>Book the moment their 60-day window opens.</strong></div>
+    </div>
+    <div class="card">
+      <div class="title">Restaurant JAN</div>
+      <div class="sub">Port Quarter · fine dining</div>
+      <div class="desc">Michelin-starred. Exceptional occasion dining.</div>
+    </div>
+    <div class="card">
+      <div class="title">Flaveur</div>
+      <div class="sub">Central · Michelin</div>
+      <div class="desc">Two Michelin stars. Riviera hero option.</div>
+    </div>
+    <div class="card">
+      <div class="title">Le Chantecler</div>
+      <div class="sub">Le Negresco · classic</div>
+      <div class="desc">French classic haute cuisine inside the historic hotel.</div>
+    </div>
+    <div class="card">
+      <div class="title">La Petite Maison</div>
+      <div class="sub">Central · Niçoise institution</div>
+      <div class="desc">Legendary. Book weeks ahead.</div>
+    </div>
+  </div>
+
+  <h4>Local gems</h4>
+  <div class="cards">
+    <div class="card">
+      <div class="title">La Merenda</div>
+      <div class="sub">Vieux Nice · traditional Niçoise</div>
+      <div class="desc">No phones, handwritten menu, cash only. The most honest cooking in Nice. Order the daube.</div>
+    </div>
+    <div class="card">
+      <div class="title">Chez Pipo</div>
+      <div class="sub">Port Quarter · socca</div>
+      <div class="desc">The legendary institution for chickpea pancakes (socca). €5 street-food snack.</div>
+    </div>
+    <div class="card">
+      <div class="title">Chez Acchiardo</div>
+      <div class="sub">Vieux Nice · family bistro</div>
+      <div class="desc">Convivial, historic, family-run. Order the beef stew with ravioli.</div>
+    </div>
+    <div class="card">
+      <div class="title">Chez Davia</div>
+      <div class="sub">Central · traditional</div>
+      <div class="desc">Classic Niçoise plates, no-frills, real.</div>
+    </div>
+    <div class="card">
+      <div class="title">Bistrot d'Antoine</div>
+      <div class="sub">Vieux Nice · bistro</div>
+      <div class="desc">Beloved local. Book ahead.</div>
+    </div>
+    <div class="card">
+      <div class="title">Le Canon</div>
+      <div class="sub">Central · natural wine bistro</div>
+      <div class="desc">Modern natural-wine bistro, small plates.</div>
+    </div>
+    <div class="card">
+      <div class="title">Peixes</div>
+      <div class="sub">Vieux Nice · ceviche/seafood</div>
+      <div class="desc">Fresh ceviche and grilled fish, casual chic.</div>
+    </div>
+  </div>
+
+  <h4>Breakfast / café / rooftop</h4>
+  <ul class="plain">
+    <li>Carré d'Or / Masséna area — dozens of quality cafés</li>
+    <li>Old Nice morning pastry stop before crowds hit</li>
+    <li><strong>Le Plongeoir</strong> for daytime coffee or Ruhl Plage for beach club lunch</li>
+    <li><strong>Babel Babel</strong> rooftop — sunset views over Med + small plates</li>
+  </ul>
+
+  <div class="callout">
+    <div class="head">The one dish you can't leave without eating</div>
+    A proper <strong>socca</strong> from Chez Pipo + <strong>daube niçoise</strong> at La Merenda. Real Niçois cuisine is a distinct blend of French technique and Italian ingredients — chase authentic tables, not seaside tourist menus.
+  </div>
+
+  <h3>Nightlife <span class="tag solo">solo</span></h3>
+  <p>Nice isn't Ibiza. It's a bar city with one legitimate club. Real nightlife happens in bars.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="title">High Club</div>
+      <div class="sub">Promenade · house/techno</div>
+      <div class="desc">Nice's main club. Cover €10–20. Skews young. Do it once for a full night.</div>
+    </div>
+    <div class="card">
+      <div class="title">Waka Bar</div>
+      <div class="sub">Promenade · sea view</div>
+      <div class="desc">Highly popular. Sea-view terrace, house/hip-hop. Social, easy.</div>
+    </div>
+    <div class="card">
+      <div class="title">Wayne's Bar</div>
+      <div class="sub">Vieux Nice · rowdy</div>
+      <div class="desc">Table-dancing, expat crowd, tourist heavy. Fun in a chaotic way.</div>
+    </div>
+    <div class="card">
+      <div class="title">Ma Nolan's / Cours Saleya bars</div>
+      <div class="sub">Vieux Nice · pub crawl</div>
+      <div class="desc">Easy solo bar-hop start. Live music some nights.</div>
+    </div>
+  </div>
+
+  <h3>Getting around</h3>
+  <ul class="plain">
+    <li><strong>No rental car.</strong> Actively detrimental — traffic + parking.</li>
+    <li><strong>Airport → city:</strong> L2 Tram, €1.50, ~20 min direct to central Nice.</li>
+    <li><strong>SNCF coastal train</strong> connects Nice to Monaco (20 min), Antibes (25 min), Cannes (35 min), Villefranche (10 min). Trains run every 20–30 min.</li>
+    <li>Within Nice: walk + tram. Occasional Bolt or Uber.</li>
+  </ul>
+
+  <h3>Local & Reddit tips</h3>
+  <ul class="plain">
+    <li><span class="tag warn">warn</span> <strong>Scam:</strong> Clipboard "petition for the deaf/mute" — used to blind you while picking pockets. Ignore.</li>
+    <li>Water shoes essential (pebble beaches).</li>
+    <li>Kitchen closes early — many restaurants stop seating at 10 PM.</li>
+    <li>Sundays: many restaurants closed.</li>
+    <li>August 15 (Assumption Day) is a French holiday — many closures. This falls on your Antibes day; plan accordingly.</li>
+    <li>Cours Saleya market: mornings only, closes ~2 PM. Great flower + produce market.</li>
+    <li>Skip the "tourist menus" on the busiest Vieux Nice lanes — bad food is easy to stumble into.</li>
+  </ul>
+
+  <h3>Money & logistics</h3>
+  <ul class="plain">
+    <li>Euro. Cards accepted.</li>
+    <li><strong>Tap water is a legal right</strong> — ask for "une carafe d'eau."</li>
+    <li>Bread with dinner is free. If they charge, they're tourist-treating you.</li>
+    <li>Tipping: "service compris" is included. A few euros for great service is customary.</li>
+  </ul>
+</section>
+
+<!-- SANTORINI -->
+<section id="santorini">
+  <div class="city-hero">
+    <div class="country">Greece · Stop 4</div>
+    <h2>Santorini</h2>
+    <div class="tagline">Two nights, views only. The visual splurge of the trip — spend on the hotel, keep the pace slow, and leave before the crowd fatigue hits.</div>
+    <div class="meta">
+      <span><strong>2 nights</strong> · Aug 11 – Aug 13</span>
+      <span><strong>Base:</strong> Firostefani</span>
+      <span><strong>Transport:</strong> Pre-arranged transfers + occasional taxi</span>
+    </div>
+  </div>
+
+  <h3>Where to stay</h3>
+  <p><strong>Best neighborhood:</strong> Firostefani (caldera views, quieter, walkable to Fira). <strong>Runner-up:</strong> Imerovigli (highest views, most splurge terraces, but quiet after dinner). <strong>Third:</strong> Fira (best for nightlife/convenience). <strong>Avoid:</strong> Oia (thousands of cruise passengers dumped at your doorstep for sunset).</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="title">Homeric Poems</div>
+      <div class="sub">Firostefani · boutique</div>
+      <div class="price">$300–400/night</div>
+      <div class="desc">Excellent views, slightly removed from dense crowds. Best "reasonable splurge" caldera option.</div>
+    </div>
+    <div class="card">
+      <div class="title">Belvedere Suites <span class="rating">9.7</span></div>
+      <div class="sub">Fira · Exceptional rating</div>
+      <div class="price">$350–450/night</div>
+      <div class="desc">Top-rated Fira property. Slight walk to caldera edge but excellent overall.</div>
+    </div>
+    <div class="card">
+      <div class="title">Orama Hotel & Spa <span class="rating">9.4</span></div>
+      <div class="sub">Fira</div>
+      <div class="price">$280–380/night</div>
+      <div class="desc">Wonderful rating. Reliable choice.</div>
+    </div>
+    <div class="card">
+      <div class="title">Iconic Santorini <span class="rating">splurge</span></div>
+      <div class="sub">Imerovigli · cave hotel</div>
+      <div class="price">$450–550/night</div>
+      <div class="desc">Boutique cave hotel with stunning views and luxury amenities.</div>
+    </div>
+    <div class="card">
+      <div class="title">Andromeda Villas & Spa</div>
+      <div class="sub">Imerovigli · classic caldera</div>
+      <div class="price">$400–500/night</div>
+      <div class="desc">Strong classic caldera option.</div>
+    </div>
+    <div class="card">
+      <div class="title">Grace Hotel Santorini <span class="rating">ultimate</span></div>
+      <div class="sub">Imerovigli · Auberge Resort</div>
+      <div class="price">$800+/night</div>
+      <div class="desc">Ultimate caldera hero property. Infinity pools, elite service.</div>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <div class="head">Santorini budget context</div>
+    Booking still shows about <strong>$275 average for 4-star</strong> and <strong>$478 for 5-star</strong> in Santorini in August. That's exactly why this stay is only 2 nights.
+  </div>
+
+  <h3>What to do</h3>
+
+  <h4>The signature experience <span class="tag hero">hero</span></h4>
+  <p><strong>Semi-private catamaran sunset cruise (5–6h).</strong> Sails past Red Beach, White Beach, hot springs. Includes lunch + swim stops + onboard sunset dinner. Book through Spiridakos, Sunset Oia, or another well-reviewed operator. <strong>This is what you came for.</strong></p>
+
+  <h4>Must-do with family <span class="tag family">family</span></h4>
+  <ul class="plain">
+    <li>Slow morning breakfast with caldera view from hotel terrace</li>
+    <li>One catamaran or boat cruise (see above)</li>
+    <li>Walk Firostefani → Fira along the caldera path (~30 min)</li>
+    <li><strong>Skaros Rock hike</strong> from Imerovigli — dramatic photo spot, morning only (heat)</li>
+    <li>Optional: quick trip to Oia by bus for the postcard shots — go MID-MORNING, not sunset. Sunset Oia is a crowd disaster.</li>
+  </ul>
+
+  <h4>Beaches (skip unless you have extra time)</h4>
+  <ul class="plain">
+    <li><strong>Perissa / Perivolos</strong> — easy-access black sand, family-friendly. Not as pretty as the Cyclades average.</li>
+    <li><strong>Red Beach</strong> and <strong>White Beach</strong> — visited best from the catamaran cruise, not by land</li>
+    <li><strong>Kamari</strong> — flat access, black volcanic sand, blistering underfoot at midday</li>
+  </ul>
+
+  <div class="callout warn">
+    <div class="head">Santorini beaches are the trip's weakest</div>
+    Black volcanic sand absorbs heat and burns feet. Water is deep quickly. These are visually interesting but not prime lounging beaches. Save the beach days for Paros.
+  </div>
+
+  <h3>Where to eat</h3>
+
+  <h4>Hero dinners</h4>
+  <div class="cards">
+    <div class="card">
+      <div class="title">Metaxi Mas</div>
+      <div class="sub">Exo Gonia · traditional Cretan/Greek</div>
+      <div class="desc"><strong>Universally considered the best food on the island.</strong> No caldera view — that's the point. Book weeks ahead. Taxi in required.</div>
+    </div>
+    <div class="card">
+      <div class="title">Selene</div>
+      <div class="sub">Fira · Greek fine dining</div>
+      <div class="desc">Set in an 18th-century monastery. Inventive high-end Greek. Book ahead.</div>
+    </div>
+    <div class="card">
+      <div class="title">Cava Alta</div>
+      <div class="sub">Fira · modern Greek</div>
+      <div class="desc">Elegant, contemporary.</div>
+    </div>
+    <div class="card">
+      <div class="title">Fanari</div>
+      <div class="sub">Fira · caldera view</div>
+      <div class="desc">If you want the view dinner and accept the view premium.</div>
+    </div>
+  </div>
+
+  <h4>Local gems</h4>
+  <div class="cards">
+    <div class="card">
+      <div class="title">Aktaion</div>
+      <div class="sub">Firostefani · traditional</div>
+      <div class="desc">The oldest restaurant on the island. Excellent pasta and moussaka.</div>
+    </div>
+    <div class="card">
+      <div class="title">To Psaraki</div>
+      <div class="sub">Vlychada · seafood</div>
+      <div class="desc">By the southern marina. Exceptional fresh fish. Worth the drive.</div>
+    </div>
+    <div class="card">
+      <div class="title">Mama Lena</div>
+      <div class="sub">Fira · homestyle Greek</div>
+      <div class="desc">Family-run, generous portions, no view but the food is real.</div>
+    </div>
+    <div class="card">
+      <div class="title">Lucky's Souvlaki</div>
+      <div class="sub">Fira · street food</div>
+      <div class="desc">Best cheap eat on the island. Late-night gyros for the walk home.</div>
+    </div>
+    <div class="card">
+      <div class="title">Frantzeskos</div>
+      <div class="sub">Fira · classic taverna</div>
+      <div class="desc">Reliable, unpretentious.</div>
+    </div>
+    <div class="card">
+      <div class="title">Let's Eat</div>
+      <div class="sub">Imerovigli · casual souvlaki</div>
+      <div class="desc">Perfect affordable souvlaki without tourist markup.</div>
+    </div>
+  </div>
+
+  <h4>Sunset drinks</h4>
+  <ul class="plain">
+    <li><strong>PK Cocktail Bar</strong> (Fira) — best sunset views with high-quality mixology</li>
+    <li>Your hotel terrace — genuinely the best option, no reservation needed</li>
+  </ul>
+
+  <div class="callout">
+    <div class="head">The one dish you can't leave without eating</div>
+    A real <strong>Greek taverna dinner at Metaxi Mas</strong> — lamb, moussaka, house wine — away from the view-trap strip.
+  </div>
+
+  <h3>Nightlife <span class="tag solo">solo</span></h3>
+  <p>Do not expect Barcelona or Paros. Fira is the center. Two bars matter:</p>
+  <div class="cards">
+    <div class="card">
+      <div class="title">KooKoo Bar / KOO Club</div>
+      <div class="sub">Fira/Oia · house</div>
+      <div class="desc">The best-known dance option. Rooftop energy.</div>
+    </div>
+    <div class="card">
+      <div class="title">Two Brothers Bar</div>
+      <div class="sub">Fira · chaotic</div>
+      <div class="desc">Caters to a younger high-energy crowd. Cheap drinks.</div>
+    </div>
+  </div>
+
+  <h3>Getting around</h3>
+  <ul class="plain">
+    <li><strong>Pre-book airport + port transfers via hotel.</strong> <span class="tag warn">critical</span> Fewer than 40 official taxis on the island. Hailing is nearly impossible.</li>
+    <li><strong>KTEL public buses</strong> — cheap (€2), hub-and-spoke centered on Fira. Overcrowded in August.</li>
+    <li>Skip the ATV rental if you have family — small car for a day is safer.</li>
+  </ul>
+
+  <h3>Local & Reddit tips</h3>
+  <ul class="plain">
+    <li><span class="tag warn">critical</span> <strong>Do NOT ride the donkeys</strong> up the Fira/Oia cliff steps. Ethical + practical disaster. Use the cable car or walk.</li>
+    <li><span class="tag warn">warn</span> <strong>Toilet paper goes in the bin, not the bowl.</strong> Plumbing can't process it.</li>
+    <li><strong>Skip Oia at sunset</strong> — thousands of cruise passengers arrive 2h before, jam every viewing spot. Go mid-morning instead.</li>
+    <li>Cruise ship days = crush. Check port arrival schedule at santoriniportarrivals.com and plan around them.</li>
+    <li>Tap water: desalinated, generally unpalatable. Bottled water everywhere and cheap.</li>
+    <li>Everyone regrets "checklist Santorini." Fewer activities + better hotel + better timing = better trip.</li>
+  </ul>
+
+  <h3>Money & logistics</h3>
+  <ul class="plain">
+    <li>Euro. Cards accepted but many small vendors + excursions offer cash discounts.</li>
+    <li><span class="tag warn">warn</span> <strong>Only use Greek National Bank ATMs.</strong> Avoid Euronet ATMs (up to 17% fee).</li>
+    <li>Tipping: modest. Round up.</li>
+  </ul>
+</section>
+
+<!-- PAROS -->
+<section id="paros">
+  <div class="city-hero">
+    <div class="country">Greece · Stop 5</div>
+    <h2>Paros</h2>
+    <div class="tagline">The Cycladic masterpiece. Naoussa's whitewashed alleys and harbor tavernas by day, house-music beach clubs and pink-door bars by night. The trip's balance sweet spot.</div>
+    <div class="meta">
+      <span><strong>4 nights</strong> · Aug 13 – Aug 17</span>
+      <span><strong>Base:</strong> Naoussa</span>
+      <span><strong>Transport:</strong> Taxi + bus + optional rental car</span>
+    </div>
+  </div>
+
+  <h3>Where to stay</h3>
+  <p><strong>Best neighborhood:</strong> Naoussa (chic, best restaurants, best nightlife, walkable). <strong>Runner-up:</strong> Parikia (ferry-port convenient, lower rates). <strong>Third:</strong> Ambelas / Santa Maria (beach-hotel calm, taxi in and out).</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="title">Mr & Mrs White Paros <span class="rating">8.8</span></div>
+      <div class="sub">Naoussa · chic</div>
+      <div class="price">~$198/night</div>
+      <div class="desc">Excellent value, boutique vibe, minutes from harbor.</div>
+    </div>
+    <div class="card">
+      <div class="title">Bohemian Luxury Boutique <span class="rating">9.1</span></div>
+      <div class="sub">Naoussa · in-town</div>
+      <div class="price">$240–320/night</div>
+      <div class="desc">Right in town. Wonderful rating, quiet nights, walkable everything.</div>
+    </div>
+    <div class="card">
+      <div class="title">Saint Andrea Resort</div>
+      <div class="sub">Naoussa · sophisticated</div>
+      <div class="price">$250–300/night</div>
+      <div class="desc">Sophisticated, quiet, excellent service.</div>
+    </div>
+    <div class="card">
+      <div class="title">Cove Paros <span class="rating">9.3</span></div>
+      <div class="sub">Naoussa · splurge</div>
+      <div class="price">$300–350/night</div>
+      <div class="desc">Exceptional luxury, infinity pool, short walk to town.</div>
+    </div>
+    <div class="card">
+      <div class="title">PAROCKS <span class="rating">9.3</span></div>
+      <div class="sub">Ambelas · beach hotel</div>
+      <div class="price">$320–400/night</div>
+      <div class="desc">Hero hotel night option. Beachfront calm.</div>
+    </div>
+    <div class="card">
+      <div class="title">Avant Mar Paros <span class="rating">splurge</span></div>
+      <div class="sub">Naoussa area · beachfront</div>
+      <div class="price">$400+/night</div>
+      <div class="desc">Elite beachfront luxury option.</div>
+    </div>
+    <div class="card">
+      <div class="title">Iresma Suites</div>
+      <div class="sub">Naoussa · apartment</div>
+      <div class="price">$150–200/night</div>
+      <div class="desc">Central, modern, kitchens + multiple beds. Best value pick.</div>
+    </div>
+    <div class="card">
+      <div class="title">Paros Dream House</div>
+      <div class="sub">Naoussa · beachfront apt</div>
+      <div class="price">$200–250/night</div>
+      <div class="desc">Direct beachfront access, highly rated hosts.</div>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <div class="head">Paros pricing context</div>
+    Booking island-wide averages: <strong>~$148 for 3-star, $285 for 4-star, $517 for 5-star.</strong> Substantially saner than Santorini.
+  </div>
+
+  <h3>What to do</h3>
+
+  <h4>Must-do with family <span class="tag family">family</span></h4>
+  <ul class="plain">
+    <li><strong>Naoussa harbor nights</strong> — the labyrinth of whitewashed alleys + waterfront tavernas is the whole point</li>
+    <li><strong>Kolymbithres beach</strong> — 10-min water taxi from Naoussa, lunar rock formations, shallow warm water</li>
+    <li><strong>Santa Maria</strong> — best sandy beach on the island, easy access + beach clubs</li>
+    <li><strong>Antiparos day trip</strong> — boat charter to explore sea caves + untouched coves</li>
+    <li><strong>Lefkes mountain village</strong> — ATV/car rental, pristine interior, no tourists</li>
+    <li>Sunset from Parikia's Panagia Ekatontapiliani church area</li>
+  </ul>
+
+  <h4>Signature experience <span class="tag hero">hero</span></h4>
+  <p><strong>A whole Naoussa evening.</strong> Harbor stroll → dinner at Sigi Ikthios or Yemeni → cocktails at Sante or Fotis → mom and sis tap out → you continue to Linardo and Barbarossa for the pink-door harbor party.</p>
+
+  <h4>Best beaches</h4>
+  <div class="cards">
+    <div class="card">
+      <div class="title">Kolymbithres</div>
+      <div class="sub">Water taxi from Naoussa · iconic</div>
+      <div class="desc">Granite rock formations, shallow warm water. Water taxi only, 10 min. Photogenic.</div>
+    </div>
+    <div class="card">
+      <div class="title">Santa Maria</div>
+      <div class="sub">Northeast · sandy + club</div>
+      <div class="desc">Best sand + swimming. Beach club (Sante, Punda) for lounger + drinks.</div>
+    </div>
+    <div class="card">
+      <div class="title">Golden Beach (Chrysi Akti)</div>
+      <div class="sub">East · long sandy</div>
+      <div class="desc">Wind-friendly (windsurfers love it), long stretch, family-easy.</div>
+    </div>
+    <div class="card">
+      <div class="title">Monastiri</div>
+      <div class="sub">Near Naoussa · scenic</div>
+      <div class="desc">Small, protected cove. Beach club option.</div>
+    </div>
+    <div class="card">
+      <div class="title">Faragas</div>
+      <div class="sub">South · turquoise</div>
+      <div class="desc">Longer drive, quieter, worth it for one day.</div>
+    </div>
+  </div>
+
+  <h3>Where to eat</h3>
+
+  <h4>Hero dinners</h4>
+  <div class="cards">
+    <div class="card">
+      <div class="title">Sigi Ikthios</div>
+      <div class="sub">Naoussa harbor · upscale seafood</div>
+      <div class="desc">Directly on the water. Impeccable fresh fish. Book ahead.</div>
+    </div>
+    <div class="card">
+      <div class="title">Yemeni</div>
+      <div class="sub">Naoussa · traditional Greek</div>
+      <div class="desc">Cozy, requires reservations. Exceptional slow-cooked meats.</div>
+    </div>
+    <div class="card">
+      <div class="title">Sama</div>
+      <div class="sub">Naoussa · modern</div>
+      <div class="desc">Modern Greek, stylish room, current favorite.</div>
+    </div>
+    <div class="card">
+      <div class="title">Mario</div>
+      <div class="sub">Naoussa · classic</div>
+      <div class="desc">Long-standing island favorite.</div>
+    </div>
+    <div class="card">
+      <div class="title">Siparos</div>
+      <div class="sub">Santa Maria · beach dinner</div>
+      <div class="desc">Seaside dining, on the water, book ahead.</div>
+    </div>
+  </div>
+
+  <h4>Local gems</h4>
+  <div class="cards">
+    <div class="card">
+      <div class="title">Taverna Glafkos</div>
+      <div class="sub">Naoussa · Greek seafood</div>
+      <div class="desc">High-quality seafood overlooking the water.</div>
+    </div>
+    <div class="card">
+      <div class="title">Mediterraneo</div>
+      <div class="sub">Naoussa · traditional</div>
+      <div class="desc">Authentic dishes without the massive tourist markups.</div>
+    </div>
+    <div class="card">
+      <div class="title">Ouzeri Halaris</div>
+      <div class="sub">Piso Livadi · seafood</div>
+      <div class="desc">Eastern coast, worth the drive for lunch.</div>
+    </div>
+    <div class="card">
+      <div class="title">Bountaraki</div>
+      <div class="sub">Parikia · homestyle</div>
+      <div class="desc">Run by an older local generation. Phenomenal prices and flavors.</div>
+    </div>
+    <div class="card">
+      <div class="title">Souvlakia Kargas</div>
+      <div class="sub">Naoussa · souvlaki</div>
+      <div class="desc">Late-night gyro stop.</div>
+    </div>
+    <div class="card">
+      <div class="title">Mirmitzéli / Blue Oyster</div>
+      <div class="sub">Naoussa</div>
+      <div class="desc">Casual solid options for lunch or a low-key dinner.</div>
+    </div>
+  </div>
+
+  <h4>Breakfast / café</h4>
+  <ul class="plain">
+    <li><strong>Almond Bakery</strong> (Naoussa) — famous for pistachio and matcha croissants</li>
+    <li><strong>Fotis All Day Bar</strong> — daytime café → evening cocktail spot</li>
+    <li>Naoussa harbor cafés — book a table on the water for morning coffee</li>
+  </ul>
+
+  <div class="callout">
+    <div class="head">The one dish you can't leave without eating</div>
+    Simple <strong>Naoussa harbor seafood</strong> — grilled octopus, fresh fish, Greek salad, house wine, sunset. Plus one hero dinner at Sigi Ikthios or Yemeni.
+  </div>
+
+  <h3>Nightlife <span class="tag solo">solo</span></h3>
+  <p>Naoussa is a stylish social nightlife scene, not Mykonos chaos. This is where you'll have the best solo nights of the trip.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="title">Linardo</div>
+      <div class="sub">Naoussa harbor · house</div>
+      <div class="desc">Famous pink door, waterside location, house music till dawn.</div>
+    </div>
+    <div class="card">
+      <div class="title">Barbarossa</div>
+      <div class="sub">Naoussa · restaurant → party</div>
+      <div class="desc">High-end seafood restaurant that transitions into an energetic table-dancing party.</div>
+    </div>
+    <div class="card">
+      <div class="title">Sante / Itria</div>
+      <div class="sub">Naoussa · cocktail bars</div>
+      <div class="desc">Chic cocktails, beach-club adjacent options.</div>
+    </div>
+    <div class="card">
+      <div class="title">Fotis / Fouska</div>
+      <div class="sub">Naoussa · locals</div>
+      <div class="desc">Local-favored spots.</div>
+    </div>
+    <div class="card">
+      <div class="title">Pounda Beach Club</div>
+      <div class="sub">East coast · day-party</div>
+      <div class="desc">Younger, high-intensity day party with DJs. Big crowds. Do it once.</div>
+    </div>
+  </div>
+
+  <h3>Getting around</h3>
+  <ul class="plain">
+    <li><strong>Naoussa itself is pedestrianized</strong> — walk everywhere.</li>
+    <li>For beaches + Lefkes: rent a car or ATV for 2 days. Automatic transmission scarce, book ahead.</li>
+    <li>Buses run between Naoussa, Parikia, and beach zones — cheap but infrequent.</li>
+    <li>Water taxi from Naoussa harbor to Kolymbithres, Monastiri, and other coves.</li>
+    <li>Don't stay on Antiparos if your goal is Naoussa nightlife.</li>
+  </ul>
+
+  <h3>Local & Reddit tips</h3>
+  <ul class="plain">
+    <li><strong>Paros is rapidly increasing in popularity and price.</strong> Book restaurants in Naoussa several days in advance.</li>
+    <li>Parikia = practical; Naoussa = special. For your family, Naoussa is worth the premium — the nighttime atmosphere is the whole point.</li>
+    <li>Balance the rhythm: one beach-club day, one quiet beach day, one harbor-night day. Don't force constant movement.</li>
+    <li>Toilet paper in bin, not bowl (Greek plumbing).</li>
+  </ul>
+
+  <h3>Money & logistics</h3>
+  <ul class="plain">
+    <li>Euro. Cards accepted but carry cash for beaches, water taxis, tavernas.</li>
+    <li>Same Greek tipping norms: round up, small tips.</li>
+    <li>Airalo Europe eSIM works across all three countries.</li>
+  </ul>
+</section>
+
+<!-- ATHENS -->
+<section id="athens">
+  <div class="city-hero">
+    <div class="country">Greece · Stop 6 · Buffer night</div>
+    <h2>Athens</h2>
+    <div class="tagline">Not a sightseeing stop. A one-night airport buffer to protect your long-haul home against meltemi wind + ferry delays.</div>
+    <div class="meta">
+      <span><strong>1 night</strong> · Aug 17</span>
+      <span><strong>Base:</strong> Athens Airport hotel</span>
+      <span><strong>Transport:</strong> Metro / Uber / taxi</span>
+    </div>
+  </div>
+
+  <h3>The plan</h3>
+  <ul class="plain">
+    <li>Arrive Piraeus port on Blue Star ferry from Paros (~3h 15m)</li>
+    <li>Taxi/metro to airport-adjacent hotel (attach hotel-to-terminal walkway is ideal)</li>
+    <li>Relax, pool, pack for long-haul</li>
+    <li>Optional: Uber into Plaka for Acropolis views + one nice dinner (only if energy permits)</li>
+    <li>Morning of Aug 18: walk to terminal for JFK flight</li>
+  </ul>
+
+  <h3>Where to stay</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="title">Sofitel Athens Airport</div>
+      <div class="sub">Attached to terminal</div>
+      <div class="price">$200–280/night</div>
+      <div class="desc">Literally attached to the terminal via covered walkway. Zero-stress option before an 11h flight. Pool, spa, decent restaurant.</div>
+    </div>
+    <div class="card">
+      <div class="title">Holiday Inn Athens Airport</div>
+      <div class="sub">Nearby, shuttle-served</div>
+      <div class="price">$120–160/night</div>
+      <div class="desc">Cheaper alternative with airport shuttle. Reliable Holiday Inn quality.</div>
+    </div>
+  </div>
+
+  <h3>If you have energy for one Athens dinner</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="title">Kuzina</div>
+      <div class="sub">Plaka · Acropolis view</div>
+      <div class="desc">Modern Greek with rooftop Acropolis view. Book ahead.</div>
+    </div>
+    <div class="card">
+      <div class="title">Ta Karamanlidika tou Fani</div>
+      <div class="sub">Central · deli-taverna</div>
+      <div class="desc">Excellent meze + cured meats. Casual, authentic.</div>
+    </div>
+    <div class="card">
+      <div class="title">Diporto</div>
+      <div class="sub">Central · dive institution</div>
+      <div class="desc">If you want the most old-school Athens experience possible. Cash only, no menu, house wine from barrels.</div>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <div class="head">Why the buffer night is non-negotiable</div>
+    Meltemi winds peak in August and regularly delay or cancel Greek ferries. If Paros → Athens ferry cancels or delays same-day, you miss your $500+ transatlantic. One airport-hotel night is insurance against a $2,000+ mistake. Both AI research reports converge on this call.
+  </div>
+</section>
+
+<!-- LOGISTICS -->
+<section id="logistics">
+  <h2>Inter-City Logistics</h2>
+  <p class="lead">Every move between destinations — mode, time, price, booking window, and the gotcha.</p>
+
+  <table>
+    <thead>
+      <tr><th>Leg</th><th>Mode</th><th>Carrier</th><th>Time</th><th>Price</th><th>Gotcha</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>JFK → BCN</td>
+        <td>Nonstop flight</td>
+        <td>Delta / LEVEL / Norse / American</td>
+        <td>~7h 34m</td>
+        <td>$500–700</td>
+        <td>Avoid ultra-cheap fares if seat + carry-on + checked fees erase savings</td>
+      </tr>
+      <tr>
+        <td>BCN → PMI</td>
+        <td>Flight</td>
+        <td>Vueling / Iberia / Ryanair</td>
+        <td>~1h</td>
+        <td>$50–100</td>
+        <td>Pre-buy priority/checked to avoid €60 gate penalties on Ryanair sizer</td>
+      </tr>
+      <tr>
+        <td>PMI → NCE</td>
+        <td>Flight</td>
+        <td>easyJet / Iberia</td>
+        <td>~1h 30m</td>
+        <td>$80–150</td>
+        <td>Only a few frequencies per week — book 2–3 months out</td>
+      </tr>
+      <tr>
+        <td>NCE → JTR</td>
+        <td>Flight</td>
+        <td>easyJet direct or Aegean via ATH</td>
+        <td>2h 40m direct / 5–6h connecting</td>
+        <td>$150–250</td>
+        <td>easyJet direct is ~2x/week seasonal — verify your date. Aegean via ATH is the reliable fallback.</td>
+      </tr>
+      <tr>
+        <td>JTR → PAS</td>
+        <td>Ferry</td>
+        <td>SeaJets (fast) / Blue Star (stable)</td>
+        <td>2h / 3h</td>
+        <td>€35–65</td>
+        <td>Meltemi wind can cancel SeaJets. Take motion sickness meds. Book via ferryhopper.com.</td>
+      </tr>
+      <tr>
+        <td>PAS → ATH</td>
+        <td>Ferry</td>
+        <td>Blue Star Ferries</td>
+        <td>~3h 15m</td>
+        <td>€35</td>
+        <td>Blue Star is meltemi-stable. Do NOT take SeaJets on this leg.</td>
+      </tr>
+      <tr>
+        <td>ATH → JFK</td>
+        <td>Nonstop flight</td>
+        <td>Delta / Emirates / American / United</td>
+        <td>~11h</td>
+        <td>$400–600</td>
+        <td>Book a DAY flight so you land NYC evening and sleep in own bed.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Luggage rules gotcha (LCC bag traps)</h3>
+  <table>
+    <thead><tr><th>Carrier</th><th>Free personal bag</th><th>Cabin bag</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>Vueling</td><td>Under-seat</td><td>55 × 40 × 20 cm (paid)</td><td>Standard fare = personal only</td></tr>
+      <tr><td>Ryanair</td><td>40 × 30 × 20 cm</td><td>55 × 40 × 20 cm (Priority only)</td><td>Sizers strict, €60 gate penalty</td></tr>
+      <tr><td>easyJet</td><td>45 × 36 × 20 cm</td><td>Cabin bag with Plus fare</td><td>Cleanest LCC bag policy</td></tr>
+      <tr><td>Aegean</td><td>Standard</td><td>8kg</td><td>Full-service — most flexible</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <h2>Booking Action Checklist</h2>
+  <p class="lead">Priority-ordered. Every day of delay is real dollars right now.</p>
+
+  <h3>Book in the next 48 hours <span class="tag warn">P1</span></h3>
+  <ul class="checklist">
+    <li><input type="checkbox"><span><span class="priority p1">P1</span><strong>JFK → BCN nonstop, Wed Jul 29</strong> — Delta, LEVEL, Norse, American. Target $500–700.</span></li>
+    <li><input type="checkbox"><span><span class="priority p1">P1</span><strong>ATH → JFK nonstop, Tue Aug 18</strong> — Delta, Emirates, American. Day flight. Target $400–600.</span></li>
+    <li><input type="checkbox"><span><span class="priority p1">P1</span><strong>Verify NCE → JTR direct exists on Aug 11.</strong> If yes, book easyJet. If no, book Aegean via ATH.</span></li>
+    <li><input type="checkbox"><span><span class="priority p1">P1</span><strong>Santorini caldera hotel, 2 nights Aug 11–13</strong> — Homeric Poems, Belvedere Suites, or Iconic Santorini. Inventory disappears in 2 weeks.</span></li>
+    <li><input type="checkbox"><span><span class="priority p1">P1</span><strong>Paros Naoussa hotel, 4 nights Aug 13–17</strong> — Mr & Mrs White, Cove Paros, or Bohemian Luxury Boutique.</span></li>
+    <li><input type="checkbox"><span><span class="priority p1">P1</span><strong>Mallorca automatic-transmission rental car, Aug 1–6</strong> — sells out first.</span></li>
+    <li><input type="checkbox"><span><span class="priority p1">P1</span><strong>Le Plongeoir (Nice)</strong> — 60-day reservation window; book the moment it opens.</span></li>
+  </ul>
+
+  <h3>Book this week <span class="tag hero">P2</span></h3>
+  <ul class="checklist">
+    <li><input type="checkbox"><span><span class="priority p2">P2</span><strong>BCN → PMI, Sat Aug 1</strong> — Vueling morning flight</span></li>
+    <li><input type="checkbox"><span><span class="priority p2">P2</span><strong>PMI → NCE, Thu Aug 6</strong> — easyJet</span></li>
+    <li><input type="checkbox"><span><span class="priority p2">P2</span><strong>JTR → PAS ferry, Aug 13</strong> — SeaJets or Blue Star via ferryhopper.com</span></li>
+    <li><input type="checkbox"><span><span class="priority p2">P2</span><strong>PAS → ATH ferry, Aug 17</strong> — Blue Star (mandatory for this leg)</span></li>
+    <li><input type="checkbox"><span><span class="priority p2">P2</span><strong>Barcelona hotel, 3 nights Jul 30 – Aug 1</strong> — Praktik Èssens or H10 Casa Mimosa</span></li>
+    <li><input type="checkbox"><span><span class="priority p2">P2</span><strong>Mallorca Palma hotel, 5 nights Aug 1–6</strong> — Almudaina, Saratoga, or Palacio Ca Sa Galesa</span></li>
+    <li><input type="checkbox"><span><span class="priority p2">P2</span><strong>Nice hotel, 5 nights Aug 6–11</strong> — La Pérouse or Best Western Massena</span></li>
+    <li><input type="checkbox"><span><span class="priority p2">P2</span><strong>Athens airport hotel, Aug 17</strong> — Sofitel Athens Airport</span></li>
+    <li><input type="checkbox"><span><span class="priority p2">P2</span><strong>Bar Cañete (Barcelona)</strong> — book Aug 1 dinner</span></li>
+    <li><input type="checkbox"><span><span class="priority p2">P2</span><strong>DINS Santi Taura (Palma)</strong> — book Aug 4 dinner</span></li>
+    <li><input type="checkbox"><span><span class="priority p2">P2</span><strong>Flaveur or JAN (Nice)</strong> — book Aug 8 dinner</span></li>
+    <li><input type="checkbox"><span><span class="priority p2">P2</span><strong>Metaxi Mas (Santorini)</strong> — book Aug 11 dinner</span></li>
+    <li><input type="checkbox"><span><span class="priority p2">P2</span><strong>Sigi Ikthios or Yemeni (Paros)</strong> — book Aug 13/14 dinner</span></li>
+    <li><input type="checkbox"><span><span class="priority p2">P2</span><strong>Semi-private catamaran cruise Santorini, Aug 12</strong> — Spiridakos or Sunset Oia</span></li>
+  </ul>
+
+  <h3>Book in 2–4 weeks <span class="tag both">P3</span></h3>
+  <ul class="checklist">
+    <li><input type="checkbox"><span><span class="priority p3">P3</span>Ruhl Plage sunbeds (Nice)</span></li>
+    <li><input type="checkbox"><span><span class="priority p3">P3</span>Purobeach Illetas (Mallorca)</span></li>
+    <li><input type="checkbox"><span><span class="priority p3">P3</span>Casual restaurants (Chez Acchiardo, La Merenda, El Camino)</span></li>
+    <li><input type="checkbox"><span><span class="priority p3">P3</span>Opium guest list (Barcelona)</span></li>
+    <li><input type="checkbox"><span><span class="priority p3">P3</span>Lío Mallorca (dress code, guest list)</span></li>
+    <li><input type="checkbox"><span><span class="priority p3">P3</span>Airalo Europe eSIM</span></li>
+    <li><input type="checkbox"><span><span class="priority p3">P3</span>Travel insurance</span></li>
+  </ul>
+
+  <h3>Book on arrival</h3>
+  <ul class="plain">
+    <li>Water taxis to Kolymbithres (Paros)</li>
+    <li>Antiparos boat charter</li>
+    <li>Local museum tickets</li>
+    <li>Any last-minute bar/club nights</li>
+  </ul>
+
+  <div class="callout warn">
+    <div class="head">Fallback logic if key inventory falls through</div>
+    <ul class="bullets">
+      <li>Paros hotel sold out → switch to <strong>Naxos</strong> (Naoussa's equivalent is Chora + Agios Prokopios)</li>
+      <li>NCE → JTR direct doesn't fly your date → NCE → ATH → JTR via Aegean (same day)</li>
+      <li>Santorini caldera splurge sold out → shift the splurge to Mallorca (Jumeirah Port Sóller) and downgrade Santorini to a well-rated Fira 3-star</li>
+      <li>Eclipse pushes Mallorca prices insane → swap Mallorca dates earlier (Jul 30 – Aug 4) and Barcelona to the back — only if forced</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PACKING -->
+<section id="packing">
+  <h2>Packing, Prep, Money & Tech</h2>
+
+  <h3>Weather archetype</h3>
+  <ul class="plain">
+    <li><strong>Temperatures:</strong> mid-80s to low-90s °F across all zones.</li>
+    <li><strong>UV:</strong> extreme. Strong sunscreen mandatory.</li>
+    <li><strong>Sea temp:</strong> 75–80 °F, ideal.</li>
+    <li><strong>Rain risk:</strong> effectively zero.</li>
+    <li><strong>Wind:</strong> meltemi in Greece (Aug peak) — plan Blue Star ferry, not SeaJets.</li>
+    <li><strong>Peak heat window:</strong> 1–4 PM. Shift activities early morning + late afternoon.</li>
+  </ul>
+
+  <h3>Packing must-haves</h3>
+  <div class="grid-2">
+    <div>
+      <h4>Non-negotiables</h4>
+      <ul class="plain">
+        <li><span class="tag warn">critical</span> <strong>Reef / water shoes</strong> — Nice pebbles, Greek rocky coves. Not optional.</li>
+        <li>Strong sunscreen (SPF 50+) + after-sun</li>
+        <li>Sunglasses (2 pairs — one gets lost)</li>
+        <li>Hat with actual shade</li>
+        <li>Refillable water bottle</li>
+        <li>Passport + physical + digital backup</li>
+        <li>Type C Europlug adapter (universal EU)</li>
+        <li>Portable phone charger</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Smart adds</h4>
+      <ul class="plain">
+        <li>Linen / breathable evening wear (Med heat)</li>
+        <li>One smart-casual outfit for Lío / Le Plongeoir / Michelin dinners (no athletic wear, no flip-flops for men)</li>
+        <li>Motion sickness meds for meltemi ferry days</li>
+        <li>Small crossbody bag (Barcelona pickpocket defense)</li>
+        <li>Beach towel (some hotels charge for beach use)</li>
+        <li>Electrolyte packets for heat days</li>
+        <li>Basic first aid + bandaids for reef cuts</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Money strategy</h3>
+  <ul class="plain">
+    <li><strong>Charles Schwab debit</strong> — unlimited ATM fee rebates worldwide, zero foreign transaction fees. Best single move you can make.</li>
+    <li>Backup: no-foreign-fee credit card (Chase Sapphire, Capital One Venture)</li>
+    <li>Wise multicurrency card useful if you already have it, but recent ATM-fee thresholds apply</li>
+    <li>Carry €200–300 cash in mixed bills — for parking meters, beach kiosks, Greek water taxis, tavernas</li>
+    <li><span class="tag warn">warn</span> <strong>Greece:</strong> use Greek National Bank ATMs only. Avoid Euronet (up to 17% fee).</li>
+  </ul>
+
+  <h3>Tech / connectivity</h3>
+  <ul class="plain">
+    <li><strong>Airalo "Eurolink" regional eSIM</strong> — covers Spain, France, Greece on one plan. Cheapest and easiest.</li>
+    <li>Google Maps offline for each city (download before leaving hotel WiFi)</li>
+    <li>Ferryhopper app for Greek ferries</li>
+    <li>Uber works in Spain + France; Bolt is strong in Greece/Nice; Free Now in France</li>
+    <li>Google Translate offline pack for Greek</li>
+  </ul>
+
+  <h3>Documents</h3>
+  <ul class="plain">
+    <li>US passport valid 6+ months past return</li>
+    <li>No visa needed for Spain, France, Greece (Schengen)</li>
+    <li>No vaccines required</li>
+    <li>Travel insurance recommended (World Nomads or credit card coverage)</li>
+    <li>Print copies of first-night hotel confirmation + return flight (border may ask)</li>
+  </ul>
+</section>
+
+<!-- RISKS -->
+<section id="risks">
+  <h2>Risk Register</h2>
+  <p class="lead">Everything that could go wrong, and the mitigation.</p>
+
+  <table>
+    <thead>
+      <tr><th>Risk</th><th>Probability</th><th>Impact</th><th>Mitigation</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Aug 12 solar eclipse chaos in Spain</strong></td>
+        <td>Certain</td>
+        <td>High</td>
+        <td>Itinerary exits Spain by Aug 6. You're on Santorini during the eclipse — outside the path.</td>
+      </tr>
+      <tr>
+        <td><strong>Meltemi winds cancel Greek ferry</strong></td>
+        <td>High in August</td>
+        <td>High if it hits Paros→ATH leg</td>
+        <td>Blue Star (not SeaJets) for Paros→ATH. Athens buffer night before flight. Have flight backup as ultimate fallback.</td>
+      </tr>
+      <tr>
+        <td><strong>Barcelona pickpockets</strong></td>
+        <td>Very likely if not careful</td>
+        <td>Medium</td>
+        <td>Cross-body bags, no phones on tables, no bags on chair backs. Highest alert on Las Ramblas + Metro.</td>
+      </tr>
+      <tr>
+        <td><strong>Nice clipboard/petition scam</strong></td>
+        <td>Medium</td>
+        <td>Medium</td>
+        <td>Ignore anyone with a clipboard. Walk past.</td>
+      </tr>
+      <tr>
+        <td><strong>Mom / sister fatigue</strong></td>
+        <td>Medium</td>
+        <td>Medium</td>
+        <td>Built-in recovery days: Aug 5 (Mallorca), Aug 9 (Nice), Aug 16 (Paros). Hotels in walkable flat zones. Never force back-to-back moving days.</td>
+      </tr>
+      <tr>
+        <td><strong>Heat exhaustion (peak 1–4 PM)</strong></td>
+        <td>Medium</td>
+        <td>Medium</td>
+        <td>Shift activity to morning + late afternoon. Follow siesta culture. Beach clubs with deep shade. Electrolytes.</td>
+      </tr>
+      <tr>
+        <td><strong>Mallorca rental car break-in</strong></td>
+        <td>Low</td>
+        <td>Medium</td>
+        <td>Never leave visible bags. Trunk-only. Move valuables at each stop.</td>
+      </tr>
+      <tr>
+        <td><strong>Missed flight recovery</strong></td>
+        <td>Low</td>
+        <td>High</td>
+        <td>Riskiest leg: PAS→ATH (meltemi). Buffer night = insurance. Buy trip insurance for cancellation coverage.</td>
+      </tr>
+      <tr>
+        <td><strong>Sold-out Santorini splurge</strong></td>
+        <td>High by mid-July</td>
+        <td>Medium</td>
+        <td>Book in next 48h. Fallback: shift splurge to Mallorca (Jumeirah Port Sóller), downgrade Santorini to Fira 3-star.</td>
+      </tr>
+      <tr>
+        <td><strong>Restaurant "everyone regrets"</strong></td>
+        <td>Very likely without prep</td>
+        <td>Low</td>
+        <td>Book hero dinners now. Skip: La Rambla anything, cliffside view-only Santorini restaurants, any menu with photos.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Synthesized from Gemini Deep Research + ChatGPT Deep Research + your ChatGPT thread.<br>
+    Route: JFK → BCN → PMI → NCE → JTR → PAS → ATH → JFK · 21 days · Jul 29 – Aug 18, 2026</p>
+  </div>
+</footer>
+
+</div>
+
+<script>
+  // Checkbox persistence + strikethrough
+  document.querySelectorAll('.checklist input[type="checkbox"]').forEach((box, idx) => {
+    const key = 'trip_check_' + idx;
+    const saved = localStorage.getItem(key);
+    if (saved === '1') { box.checked = true; box.closest('li').classList.add('done'); }
+    box.addEventListener('change', () => {
+      box.closest('li').classList.toggle('done', box.checked);
+      localStorage.setItem(key, box.checked ? '1' : '0');
+    });
+  });
+</script>
+
+</body>
+</html>
